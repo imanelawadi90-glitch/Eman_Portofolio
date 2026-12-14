@@ -19,7 +19,7 @@ export const portfolioVideos: PortfolioItem[] = [
     date: "Jan 2023",
     duration: "10:47",
     description: "هتعمل إيه لو عرفت إنّ كل التاريخ القديم اللي بتدرسه غلط، وإنّ الإنسان زمان ماكانش مجرد صيّاد بيعيش في الكهوف والغابات، وانه كان صاحب حضارة متطورة ومعقدة جدًّا؟",
-    videoUrl: "https://www.facebook.com/plugins/video.php?height=300&href=https%3A%2F%2Fwww.facebook.com%2Fcairotime%2Fvideos%2F2385571818281826%2F&show_text=false&width=540&t=0",
+    videoUrl: "https://www.youtube.com/watch?v=y8pUg2L7LLw",
     tags: ["CairoTime"],
     featured: true,
   },
@@ -30,7 +30,7 @@ export const portfolioVideos: PortfolioItem[] = [
     date: "Jun 2023",
     duration: "03:05",
     description: "الورث مش بس أرض وفلوس، الورث ممكن يكون كمان مخاوف، صدمات، قلق، وصراعات نفسية، مالكش أي ذنب فيها.. ويطلع في الآخر إن جدك الله يرحمه ويسامحه هو السبب.",
-    videoUrl: "https://www.facebook.com/plugins/video.php?height=300&href=https%3A%2F%2Fwww.facebook.com%2Fcairotime%2Fvideos%2F256713040307092%2F&show_text=false&width=540&t=0",
+    videoUrl: "https://www.youtube.com/watch?v=vYY2f-7BA2g",
     tags: ["CairoTime"],
     featured: true,
   },
@@ -41,7 +41,7 @@ export const portfolioVideos: PortfolioItem[] = [
     date: "Jul 2023",
     duration: "04:44",
     description: "عنده وعي وإدراك، وبيصنع أدوات يستخدمها، وحاجات تانية كتير ما تعرفهاش عن الغراب، المُعلّم الأول للإنسان.",
-    videoUrl: "https://www.facebook.com/plugins/video.php?height=300&href=https%3A%2F%2Fwww.facebook.com%2Fcairotime%2Fvideos%2F1520781531817459%2F&show_text=false&width=540&t=0",
+    videoUrl: "https://www.youtube.com/watch?v=Nxt6v0uppgM",
     tags: ["CairoTime"],
     featured: true,
   },
@@ -52,7 +52,7 @@ export const portfolioVideos: PortfolioItem[] = [
     date: "Apr 2023",
     duration: "08:57",
     description: "من حوالي 75 سنة ظهرت أجسام طايرة غريبة عند الحدود بين فرنسا وألمانيا، وبعدها حصلت أحداث وظواهر ملهاش تفسير لحد دلوقتي. اتعملت مشاريع سرية كتير، كان هدفها الأساسي تحليل الظواهر دي وكشف أسرارها، وأشهرهم كان مشروع الكتاب الأزرق، اللي كان هدفه يكشف حقيقة الأجسام الطايرة المجهولة اللي بدأت تظهر في أكتر من مكان. يا ترى هل فعلًا في أطباق طايرة زارت كوكب الأرض؟ وإيه الأسرار اللي بيخفيها مشروع الكتاب الأزرق عن العالم؟.. كل الأسئلة دي وأسئلة تانية هتلاقوا إجابتها في الفيديو.",
-    videoUrl: "https://www.facebook.com/plugins/video.php?height=300&href=https%3A%2F%2Fwww.facebook.com%2Fcairotime%2Fvideos%2F1239291290062141%2F&show_text=false&width=540&t=0",
+    videoUrl: "https://www.youtube.com/watch?v=VlT-HXaF2OU",
     tags: ["CairoTime"],
     featured: true,
   },
@@ -63,7 +63,7 @@ export const portfolioVideos: PortfolioItem[] = [
     date: "Jul 2023",
     duration: "05:28",
     description: "البوس عبارة عن لغة تواصل قوية، اتعمل عنه دراسات وأبحاث، واكتشفوا ليه فوايد مهمة، هتعرفها كلها في الفيديو ده.",
-    videoUrl: "https://www.facebook.com/plugins/video.php?height=300&href=https%3A%2F%2Fwww.facebook.com%2Fcairotime%2Fvideos%2F499433019039209%2F&show_text=false&width=540&t=0",
+    videoUrl: "https://www.youtube.com/watch?v=jo1D9o7dsjs",
     tags: ["CairoTime"],
     featured: true,
   },
@@ -74,7 +74,7 @@ export const portfolioVideos: PortfolioItem[] = [
     date: "Sep 2023",
     duration: "05:34",
     description: " أشهر أماكن السياحة المظلمة في العالم!! ",
-    videoUrl: "https://www.facebook.com/plugins/video.php?height=300&href=https%3A%2F%2Fwww.facebook.com%2Fcairotime%2Fvideos%2F268149846119805%2F&show_text=false&width=540&t=0",
+    videoUrl: "https://www.youtube.com/watch?v=EDbY81xQZ8c",
     tags: ["CairoTime"],
     featured: true,
   },
@@ -85,7 +85,7 @@ export const portfolioVideos: PortfolioItem[] = [
     date: "Mar 2023",
     duration: "05:46",
     description: " أنتاركتيكا.. القارة اللي محدش مسموح له يزورها! أكتر مكان غامض على الأرض، ومخبي أسرار كتير، مساحتها أكتر من 14 مليون كيلو متر مربع، وبتخزن جواها حوالي 90% من جليد الأرض، و70% من المية العذبة. ",
-    videoUrl: "https://www.facebook.com/plugins/video.php?height=300&href=https%3A%2F%2Fwww.facebook.com%2Fcairotime%2Fvideos%2F223157450108519%2F&show_text=false&width=540&t=0",
+    videoUrl: "https://www.youtube.com/watch?v=w2OHX_mn-6o",
     tags: ["CairoTime"],
     featured: true,
   },
@@ -96,7 +96,7 @@ export const portfolioVideos: PortfolioItem[] = [
     date: "Mar 2023",
     duration: "03:17",
     description: "الهيلز أو الكعب العالي الأحمر، كان في الاصل موضة للرجالة مش للستات.. لا ومش اي رجالة دي كانت خاصة بالفرسان والملوك والشخصيات المهمة، يعني ماكنش معمول عشان يخلي البنات أطول ولا كان معمول للمشي أصلًا، بالعكس ده اتصمم مخصوص لسبب مش ممكن يُخطر على بال حد.",
-    videoUrl: "https://www.facebook.com/plugins/video.php?height=300&href=https%3A%2F%2Fwww.facebook.com%2Fcairotime%2Fvideos%2F723478312598453%2F&show_text=false&width=540&t=0",
+    videoUrl: "https://www.youtube.com/watch?v=vRuZetK8jLY",
     tags: ["CairoTime"],
     featured: true,
   },
@@ -351,4 +351,14 @@ export const getVideoPlatform = (url: string): string => {
 
 export const getFallbackThumbnail = (): string => {
   return 'bg-gray-600';
+};
+
+// Poster image used behind a video embed when the player cannot load
+export const getPosterUrl = (url: string): string | null => {
+  if (!url) return null;
+  if (url.includes('youtube.com') || url.includes('youtu.be')) {
+    const id = getYouTubeVideoId(url);
+    return id ? `https://img.youtube.com/vi/${id}/hqdefault.jpg` : null;
+  }
+  return null;
 };

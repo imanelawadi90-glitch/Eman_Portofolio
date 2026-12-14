@@ -9,7 +9,7 @@ const Navigation = () => {
   const navItems = [
     { name: "Home", href: "#home" },
     { name: "About", href: "#about" },
-    { name: "Videos & Articles", href: "#portfolio" },
+    { name: "Videos", href: "#portfolio" },
     { name: "Slides", href: "#slides" },
     { name: "Contact", href: "#contact" },
   ];
@@ -19,9 +19,9 @@ const Navigation = () => {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <div className="flex-shrink-0">
-            <h1 className="text-xl font-playfair font-semibold text-primary">
+            <span className="text-xl font-playfair font-semibold text-primary">
               Iman Elawadi
-            </h1>
+            </span>
           </div>
 
           {/* Desktop Navigation */}

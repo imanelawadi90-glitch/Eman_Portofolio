@@ -2,7 +2,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Mail, Phone, Linkedin, Send, Facebook, Instagram, Loader2 } from "lucide-react";
+import { Mail, Phone, Linkedin, Send, Facebook, Instagram, Loader2, MessageCircle } from "lucide-react";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 
@@ -11,7 +11,9 @@ const Contact = () => {
     name: "",
     email: "",
     subject: "",
-    message: ""
+    message: "",
+    // Honeypot: hidden from people, filled by bots. Never sent anywhere.
+    website: ""
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -19,6 +21,13 @@ const Contact = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    // Honeypot: if it is filled, pretend it worked and drop the message.
+    if (formData.website.trim() !== "") {
+      setFormData({ name: "", email: "", subject: "", message: "", website: "" });
+      return;
+    }
+
     setIsSubmitting(true);
 
     try {
@@ -27,12 +36,19 @@ const Contact = () => {
         ? 'http://localhost:5000/send'
         : '/api/send';
 
+      const payload = {
+        name: formData.name,
+        email: formData.email,
+        subject: formData.subject,
+        message: formData.message,
+      };
+
       const response = await fetch(apiUrl, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify(payload),
       });
 
       // Check if response is JSON
@@ -50,7 +66,7 @@ const Contact = () => {
           title: "Message Sent Successfully!",
           description: "Thank you for your message. I'll get back to you within 24 hours.",
         });
-        setFormData({ name: "", email: "", subject: "", message: "" });
+        setFormData({ name: "", email: "", subject: "", message: "", website: "" });
       } else {
         throw new Error(result.message || 'Failed to send message');
       }
@@ -75,14 +91,21 @@ const Contact = () => {
     {
       icon: Mail,
       label: "Email",
-      value: "imanelawadi90@gmail.com",
-      href: "mailto:imanelawadi90@gmail.com"
+      value: "imanelawadi9@gmail.com",
+      href: "mailto:imanelawadi9@gmail.com"
     },
     {
       icon: Phone,
       label: "Phone",
       value: "+20 1024850630",
-      href: "tel:(+20) 01024850630"
+      href: "tel:+201024850630"
+    },
+    {
+      icon: MessageCircle,
+      label: "WhatsApp",
+      value: "+20 1024850630",
+      href: "https://wa.me/201024850630",
+      external: true
     }
   ];
 
@@ -146,6 +169,8 @@ const Contact = () => {
                         <p className="text-sm text-muted-foreground">{info.label}</p>
                         <a 
                           href={info.href}
+                          target={info.external ? "_blank" : undefined}
+                          rel={info.external ? "noopener noreferrer" : undefined}
                           className="text-foreground hover:text-accent transition-smooth"
                         >
                           {info.value}
@@ -203,6 +228,19 @@ const Contact = () => {
                   </h3>
                   
                   <form onSubmit={handleSubmit} className="space-y-6">
+                    {/* Honeypot: hidden from people, catches bots */}
+                    <div className="absolute left-[-9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
+                      <label htmlFor="website">Website</label>
+                      <input
+                        id="website"
+                        name="website"
+                        type="text"
+                        value={formData.website}
+                        onChange={handleInputChange}
+                        tabIndex={-1}
+                        autoComplete="off"
+                      />
+                    </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div>
                         <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">

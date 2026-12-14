@@ -30,8 +30,9 @@ const About = () => {
             </h2>
             <div className="w-20 h-1 accent-gradient mx-auto mb-6"></div>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-           I am Iman, a dedicated Content Writer with a passion for scriptwriting and crafting creative content tailored for digital platforms. My work centers on producing visually engaging material that connects deeply with audiences.
-With a background in Drama and Theater Criticism, I started my career as a journalist, later broadening my skills through courses in content writing, visual storytelling, and Human Resources. This diverse journey has empowered me to deliver high-quality, practical content that resonates with audiences across various digital platforms.
+              I'm Iman Elawadi, a content writer and scriptwriter writing in Arabic for video and digital platforms. I started my career as a journalist at Al-Wafd Newspaper, then moved into writing scripts and content for online audiences.
+              <br /><br />
+              I write for Cairo Time, and for Break by Ahmed Reda and Elklam Ala Eh by Amr ElHakim, where I take complicated subjects and turn them into stories people watch to the end. I studied Drama and Theatre Criticism at Ain Shams University, trained at Hawa Magazine and Al-Gomhuria Newspaper, and later took courses in radio presentation, screenwriting with Eman El-Naggar, and voice acting with Ahmed Mokhtar.
             </p>
           </div>
 
