@@ -30,8 +30,9 @@ const About = () => {
             </h2>
             <div className="w-20 h-1 accent-gradient mx-auto mb-6"></div>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-           I am Iman, a dedicated Content Writer with a passion for scriptwriting and crafting creative content tailored for digital platforms. My work centers on producing visually engaging material that connects deeply with audiences.
-With a background in Drama and Theater Criticism, I started my career as a journalist, later broadening my skills through courses in content writing, visual storytelling, and Human Resources. This diverse journey has empowered me to deliver high-quality, practical content that resonates with audiences across various digital platforms.
+              I am Iman Elawadi, a content writer and scriptwriter. I have worked in content for eight years, starting as a journalist and moving into scriptwriting and social content for video and digital platforms.
+              <br /><br />
+              I studied Drama and Theatre Criticism at Ain Shams University, and completed courses in content writing, visual storytelling, radio presentation, screenwriting and voice acting.
             </p>
           </div>
 
