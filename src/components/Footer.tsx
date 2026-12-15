@@ -29,16 +29,16 @@ const Footer = () => {
     },
     {
       icon: Mail,
-      href: "mailto:imanelawadi90@gmail.com",
+      href: "mailto:imanelawadi9@gmail.com",
       label: "Email",
       target: "_self"
     }
   ];
 
   const quickLinks = [
-    { name: "Home", href: "#" },
+    { name: "Home", href: "#home" },
     { name: "About", href: "#about" },
-    { name: "Videos & Articles", href: "#portfolio" },
+    { name: "Videos", href: "#portfolio" },
     { name: "Contact", href: "#contact" },
   ];
 
@@ -88,15 +88,17 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Newsletter/Contact */}
+          {/* Contact line */}
           <div className="space-y-4">
-            <h4 className="text-lg font-playfair font-semibold">Stay Updated</h4>
+            <h4 className="text-lg font-playfair font-semibold">Work With Me</h4>
             <p className="text-white/80 text-sm">
-              Explore my latest projects and insights in content writing.
+              Open to scriptwriting, video content and digital content projects.
             </p>
             <div className="flex items-center space-x-2 text-sm text-white/60">
               <Mail className="h-4 w-4" />
-              <span>imanelawadi90@gmail.com</span>
+              <a href="mailto:imanelawadi9@gmail.com" className="hover:text-accent transition-smooth">
+                imanelawadi9@gmail.com
+              </a>
             </div>
           </div>
         </div>

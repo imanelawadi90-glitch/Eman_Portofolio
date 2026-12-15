@@ -5,13 +5,14 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { ExternalLink, Calendar, Video, Plus, X, Save, Loader2 } from "lucide-react";
-import { useState, useMemo, useCallback, memo, Suspense } from "react";
+import { ExternalLink, Calendar, Video, Plus, X, Save, Loader2, Play } from "lucide-react";
+import { useState, useEffect, useMemo, useCallback, memo } from "react";
 import { 
   portfolioVideos, 
   formatVideoUrl, 
   getVideoPlatform, 
   getFallbackThumbnail,
+  getPosterUrl,
   type PortfolioItem 
 } from "@/data/videos";
 
@@ -24,8 +25,18 @@ const MemoizedPortfolioCard = memo(({ item, index, onEdit, onDelete }: {
 }) => {
   const formattedVideoUrl = useMemo(() => formatVideoUrl(item.videoUrl), [item.videoUrl]);
   const platform = useMemo(() => getVideoPlatform(item.videoUrl), [item.videoUrl]);
+  const posterUrl = useMemo(() => getPosterUrl(item.videoUrl), [item.videoUrl]);
   const fallbackColor = useMemo(() => getFallbackThumbnail(), []);
-  
+  const [videoReady, setVideoReady] = useState(false);
+  const [videoFailed, setVideoFailed] = useState(false);
+
+  // If the embed never loads, swap in a deliberate poster instead of a grey box
+  useEffect(() => {
+    if (videoReady) return;
+    const timer = setTimeout(() => setVideoFailed(true), 9000);
+    return () => clearTimeout(timer);
+  }, [videoReady]);
+
   return (
     <Card 
       className={`group hover:shadow-editorial transition-all duration-300 hover:scale-[1.02] animate-fade-in ${
@@ -34,46 +45,52 @@ const MemoizedPortfolioCard = memo(({ item, index, onEdit, onDelete }: {
       style={{animationDelay: `${index * 0.1}s`}}
     >
       <CardContent className="p-0">
-        {/* Optimized Video Player */}
-        <div className="relative aspect-video bg-muted rounded-t-lg overflow-hidden">
-          <Suspense fallback={
-            <div className="w-full h-full bg-muted flex items-center justify-center">
-              <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+        {/* Video player */}
+        <div className="relative aspect-video bg-primary rounded-t-lg overflow-hidden">
+          {/* Poster sits underneath, so a slow embed shows something deliberate */}
+          <div className={`absolute inset-0 flex items-center justify-center ${fallbackColor}`}>
+            {posterUrl && (
+              <img
+                src={posterUrl}
+                alt=""
+                aria-hidden="true"
+                className="absolute inset-0 h-full w-full object-cover opacity-50"
+              />
+            )}
+            <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/80 to-primary/40" />
+            <div className="relative z-10 flex flex-col items-center gap-3 px-6 text-center">
+              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-accent text-accent-foreground shadow-accent">
+                <Play className="h-6 w-6" />
+              </span>
+              <p className="line-clamp-2 text-sm font-medium text-white">{item.title}</p>
+              <Button asChild size="sm" className="bg-accent text-accent-foreground hover:bg-accent/90">
+                <a href={item.videoUrl} target="_blank" rel="noopener noreferrer">
+                  <ExternalLink className="h-4 w-4 mr-1" />
+                  Watch on {platform}
+                </a>
+              </Button>
             </div>
-          }>
+          </div>
+
+          {!videoFailed && (
             <iframe
               src={formattedVideoUrl}
               title={item.title}
-              className="w-full h-full transition-transform duration-300 group-hover:scale-105"
+              className={`relative z-10 w-full h-full transition-all duration-500 group-hover:scale-105 ${
+                videoReady ? 'opacity-100' : 'opacity-0'
+              }`}
               frameBorder="0"
               allowFullScreen
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; unload"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               referrerPolicy="strict-origin-when-cross-origin"
               sandbox="allow-scripts allow-same-origin allow-presentation allow-forms"
               loading="lazy"
-              onError={(e) => {
-                const target = e.target as HTMLIFrameElement;
-                target.style.display = 'none';
-                const nextElement = target.nextElementSibling as HTMLElement;
-                if (nextElement) {
-                  nextElement.style.display = 'flex';
-                }
-              }}
+              onLoad={() => setVideoReady(true)}
+              onError={() => setVideoFailed(true)}
             />
-          </Suspense>
+          )}
           
-          <div 
-            className="w-full h-full bg-muted flex items-center justify-center text-muted-foreground absolute inset-0"
-            style={{ display: 'none' }}
-          >
-            <div className="text-center">
-              <Video className="h-12 w-12 mx-auto mb-4 opacity-50" />
-              <p>Video unavailable</p>
-              <p className="text-sm">Please check the video URL</p>
-            </div>
-          </div>
-          
-          <div className="absolute top-4 left-4">
+          <div className="absolute top-4 left-4 z-20">
             <Badge 
               variant="secondary"
               className={`bg-background/90 backdrop-blur-sm ${item.featured ? 'ring-1 ring-accent' : ''}`}
@@ -83,13 +100,6 @@ const MemoizedPortfolioCard = memo(({ item, index, onEdit, onDelete }: {
             </Badge>
           </div>
           
-          {item.featured && (
-            <div className="absolute top-4 right-4">
-              <Badge className="bg-accent text-accent-foreground animate-pulse">
-                Featured
-              </Badge>
-            </div>
-          )}
         </div>
         
         {/* Card Content */}
@@ -283,12 +293,12 @@ const Portfolio = () => {
             Videos
           </h2>
           <div className="w-20 h-1 accent-gradient mx-auto mb-6"></div>
-     <p className="text-lg text-white max-w-2xl mx-auto mb-4 text-center">
-  Showcasing My Creative Video Projects
-</p>
-<p className="text-lg text-white max-w-2xl mx-auto mb-8 text-center">
-  For Additional Work: More links available upon request.
-</p>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-4 text-center">
+            Showcasing my creative video projects
+          </p>
+          <p className="text-base text-muted-foreground max-w-2xl mx-auto mb-8 text-center">
+            For additional work, more links are available on request.
+          </p>
 
         </div>
 

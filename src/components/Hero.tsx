@@ -1,22 +1,15 @@
 import { Button } from "@/components/ui/button";
-import { ArrowDown, FileText, Mail, Download } from "lucide-react";
+import { ArrowDown, FileText, Download } from "lucide-react";
 import heroBackground from "@/assets/hero-background.jpg";
 import writerPortrait from "@/assets/writer-portrait.jpg";
 
-const Hero = () => {
-  const handleDownloadCV = () => {
-    const link = document.createElement('a');
-    link.href = 'https://drive.google.com/file/d/1jIVnFfQ90oJqmVXIy64-KSf1WHqWkQax/view?usp=sharing';
-    link.download = 'Iman_Elawady_CV.pdf';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
+const CV_URL = 'https://drive.google.com/file/d/1jIVnFfQ90oJqmVXIy64-KSf1WHqWkQax/view?usp=sharing';
 
+const Hero = () => {
   return (
     <section 
       id="home" 
-      className="min-h-screen flex items-center relative overflow-hidden"
+      className="min-h-[100svh] flex items-start md:items-center relative overflow-hidden pt-24 pb-16 md:pt-0 md:pb-0"
       style={{
         backgroundImage: `linear-gradient(rgba(34, 55, 79, 0.85), rgba(34, 55, 79, 0.85)), url(${heroBackground})`,
         backgroundSize: 'cover',
@@ -30,16 +23,16 @@ const Hero = () => {
           {/* Content Column */}
           <div className="text-white space-y-6 animate-fade-in">
             <div className="space-y-4">
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-playfair font-bold leading-tight animate-scale-in">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-playfair font-bold leading-tight animate-scale-in">
                 Iman Elawadi
               </h1>
               <div className="w-20 h-1 accent-gradient animate-slide-in-right"></div>
-              <h2 className="text-xl md:text-2xl font-inter font-light text-white/90 animate-fade-in" style={{animationDelay: '0.2s'}}>
-                Content Creator | Scriptwriter & Storyteller
+              <h2 className="text-lg sm:text-xl md:text-2xl font-inter font-light text-white/90 animate-fade-in" style={{animationDelay: '0.2s'}}>
+                Content Creator | Scriptwriter &amp; Storyteller
               </h2>
             </div>
             
-            <p className="text-lg md:text-xl text-white/80 font-inter max-w-xl leading-relaxed animate-fade-in" style={{animationDelay: '0.4s'}}>
+            <p className="text-base sm:text-lg md:text-xl text-white/80 font-inter max-w-xl leading-relaxed animate-fade-in" style={{animationDelay: '0.4s'}}>
             I write impactful content that comes to life in engaging video projects.
             </p>
             
@@ -54,13 +47,15 @@ const Hero = () => {
               </Button>
 
               <Button 
+                asChild
                 variant="outline" 
                 size="lg"
-                className="border-accent/30 text-accent hover:bg-accent/10 transition-smooth hover-scale"
-                onClick={handleDownloadCV}
+                className="border-white/50 bg-transparent text-white hover:bg-white/15 hover:text-white transition-smooth hover-scale"
               >
-                <Download className="mr-2 h-5 w-5" />
-                View My CV
+                <a href={CV_URL} target="_blank" rel="noopener noreferrer">
+                  <Download className="mr-2 h-5 w-5" />
+                  View My CV
+                </a>
               </Button>
             </div>
           </div>
@@ -69,12 +64,12 @@ const Hero = () => {
           <div className="flex justify-center lg:justify-end animate-fade-in" style={{animationDelay: '0.3s'}}>
             <div className="relative group">
               {/* Oval Frame Container */}
-              <div className="relative w-80 h-96 flex items-center justify-center">
+              <div className="relative w-72 h-80 sm:w-80 sm:h-96 flex items-center justify-center">
                 {/* Decorative Background Elements */}
                 <div className="absolute inset-0 bg-gradient-to-br from-accent/20 via-transparent to-accent/10 rounded-full blur-3xl scale-110 animate-pulse-glow"></div>
                 
                 {/* Main Oval Frame */}
-                <div className="relative w-72 h-80 rounded-full overflow-hidden shadow-editorial border-4 border-white/20 backdrop-blur-sm">
+                <div className="relative w-64 h-72 sm:w-72 sm:h-80 rounded-full overflow-hidden shadow-editorial border-4 border-white/20 backdrop-blur-sm">
                   {/* Gradient Border Effect */}
                   <div className="absolute inset-0 rounded-full bg-gradient-to-br from-accent/30 via-transparent to-accent/20 animate-gradient-shift"></div>
                   
@@ -82,7 +77,7 @@ const Hero = () => {
                   <div className="relative w-full h-full rounded-full overflow-hidden">
                     <img 
                       src={writerPortrait} 
-                      alt="Iman Elawady - Professional Content Writer and Journalist"
+                      alt="Iman Elawadi - content writer and scriptwriter"
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                     />
                     
@@ -107,7 +102,7 @@ const Hero = () => {
         </div>
 
         {/* Scroll Indicator */}
-        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce hidden md:block">
           <ArrowDown className="h-6 w-6 text-white/60" />
         </div>
       </div>
