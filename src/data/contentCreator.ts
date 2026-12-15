@@ -49,9 +49,9 @@ export const creatorFiles: CreatorFile[] = [
     role: "Content Strategist & Copywriter",
     logo: nadiLogo,
     items: [
-      { images: [pick(nadiImages, "nadi-01")], href: "https://www.facebook.com/permalink.php?story_fbid=122131841175225717&id=61586771514160", ratio: "4/5" },
-      { images: [pick(nadiImages, "nadi-02")], href: "https://www.facebook.com/permalink.php?story_fbid=122131551183225717&id=61586771514160", ratio: "4/5" },
       { images: [pick(nadiImages, "nadi-04")], href: "https://www.facebook.com/permalink.php?story_fbid=122129731683225717&id=61586771514160", ratio: "4/5" },
+      { images: [pick(nadiImages, "nadi-03")], href: "https://www.facebook.com/permalink.php?story_fbid=122131258869225717&id=61586771514160", ratio: "4/5" },
+      { images: [pick(nadiImages, "nadi-02")], href: "https://www.facebook.com/permalink.php?story_fbid=122131551183225717&id=61586771514160", ratio: "4/5" },
       { images: [pick(nadiImages, "nadi-06")], href: "https://www.facebook.com/permalink.php?story_fbid=122130963369225717&id=61586771514160", ratio: "4/5" },
       { images: [pick(nadiImages, "nadi-07")], href: "https://www.facebook.com/permalink.php?story_fbid=122127993717225717&id=61586771514160", ratio: "4/5" },
       { images: [pick(nadiImages, "nadi-08")], href: "https://www.facebook.com/reel/965100393172363/", ratio: "9/16", play: true },
