@@ -47,11 +47,38 @@ const MemoizedPortfolioCard = memo(({ item, index, onEdit, onDelete }: {
       <CardContent className="p-0">
         {/* Video player */}
         <div className="relative aspect-video bg-primary rounded-t-lg overflow-hidden">
+          {/* Poster sits underneath, so a slow embed shows something deliberate */}
+          <div className={`absolute inset-0 flex items-center justify-center ${fallbackColor}`}>
+            {posterUrl && (
+              <img
+                src={posterUrl}
+                alt=""
+                aria-hidden="true"
+                className="absolute inset-0 h-full w-full object-cover opacity-50"
+              />
+            )}
+            <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/80 to-primary/40" />
+            <div className="relative z-10 flex flex-col items-center gap-3 px-6 text-center">
+              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-accent text-accent-foreground shadow-accent">
+                <Play className="h-6 w-6" />
+              </span>
+              <p className="line-clamp-2 text-sm font-medium text-white">{item.title}</p>
+              <Button asChild size="sm" className="bg-accent text-accent-foreground hover:bg-accent/90">
+                <a href={item.videoUrl} target="_blank" rel="noopener noreferrer">
+                  <ExternalLink className="h-4 w-4 mr-1" />
+                  Watch on {platform}
+                </a>
+              </Button>
+            </div>
+          </div>
+
           {!videoFailed && (
             <iframe
               src={formattedVideoUrl}
               title={item.title}
-              className="relative z-10 w-full h-full transition-transform duration-300 group-hover:scale-105"
+              className={`relative z-10 w-full h-full transition-all duration-500 group-hover:scale-105 ${
+                videoReady ? 'opacity-100' : 'opacity-0'
+              }`}
               frameBorder="0"
               allowFullScreen
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -61,33 +88,6 @@ const MemoizedPortfolioCard = memo(({ item, index, onEdit, onDelete }: {
               onLoad={() => setVideoReady(true)}
               onError={() => setVideoFailed(true)}
             />
-          )}
-
-          {/* Poster fallback: shown only when the player cannot load */}
-          {videoFailed && (
-            <div className={`absolute inset-0 flex items-center justify-center ${fallbackColor}`}>
-              {posterUrl && (
-                <img
-                  src={posterUrl}
-                  alt=""
-                  aria-hidden="true"
-                  className="absolute inset-0 h-full w-full object-cover opacity-50"
-                />
-              )}
-              <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/80 to-primary/40" />
-              <div className="relative z-10 flex flex-col items-center gap-3 px-6 text-center">
-                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-accent text-accent-foreground shadow-accent">
-                  <Play className="h-6 w-6" />
-                </span>
-                <p className="line-clamp-2 text-sm font-medium text-white">{item.title}</p>
-                <Button asChild size="sm" className="bg-accent text-accent-foreground hover:bg-accent/90">
-                  <a href={item.videoUrl} target="_blank" rel="noopener noreferrer">
-                    <ExternalLink className="h-4 w-4 mr-1" />
-                    Watch on {platform}
-                  </a>
-                </Button>
-              </div>
-            </div>
           )}
           
           <div className="absolute top-4 left-4 z-20">
