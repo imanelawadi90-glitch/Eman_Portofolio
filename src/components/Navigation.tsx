@@ -10,6 +10,7 @@ const Navigation = () => {
     { name: "Home", href: "#home" },
     { name: "About", href: "#about" },
     { name: "Videos", href: "#portfolio" },
+    { name: "Writing", href: "#written" },
     { name: "Contact", href: "#contact" },
   ];
 
