@@ -57,49 +57,34 @@ const ContentCreator = () => {
                   <div id={`file-${file.id}`} className="border-t border-border p-3 sm:p-5">
                     <div className="mx-auto grid max-w-4xl grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
                       {file.items.map((item, index) => {
-                        const carousel = item.images.length > 1;
+                        // Every post is one card of the same shape; a carousel shows its cover.
+                        const cover = item.images[0];
                         return (
-                          <figure
-                            key={index}
-                            className={carousel ? "col-span-full" : "col-span-1"}
-                          >
+                          <figure key={index} className="col-span-1">
                             <div
-                              className={
-                                carousel
-                                  ? item.images.length >= 6
-                                    ? "grid grid-cols-4 gap-1.5 sm:grid-cols-8"
-                                    : "grid grid-cols-2 gap-1.5 sm:grid-cols-4"
-                                  : "grid grid-cols-1"
-                              }
+                              className={`relative overflow-hidden rounded-md bg-secondary ${
+                                item.ratio === "9/16" ? "aspect-[9/16]" : "aspect-[4/5]"
+                              }`}
                             >
-                              {item.images.map((src, i) => (
-                                <div
-                                  key={i}
-                                  className={`relative overflow-hidden rounded-md bg-secondary ${
-                                    item.ratio === "9/16" ? "aspect-[9/16]" : "aspect-[4/5]"
-                                  }`}
-                                >
-                                  <img
-                                    src={src}
-                                    alt=""
-                                    loading="lazy"
-                                    className="h-full w-full object-cover"
-                                  />
-                                  {item.play && (
-                                    <>
-                                      <span className="absolute inset-0 grid place-items-center">
-                                        <span className="grid h-9 w-9 place-items-center rounded-full bg-black/45 ring-1 ring-white/60">
-                                          <Play className="h-4 w-4 fill-current text-white" />
-                                        </span>
-                                      </span>
-                                      <span className="absolute right-1.5 top-1.5 flex items-center gap-1 rounded-full bg-accent px-1.5 py-0.5 font-cairo text-[11px] font-bold leading-none text-accent-foreground shadow-sm">
-                                        <Video className="h-3 w-3" />
-                                        ريل
-                                      </span>
-                                    </>
-                                  )}
-                                </div>
-                              ))}
+                              <img
+                                src={cover}
+                                alt=""
+                                loading="lazy"
+                                className="h-full w-full object-cover"
+                              />
+                              {item.play && (
+                                <>
+                                  <span className="absolute inset-0 grid place-items-center">
+                                    <span className="grid h-9 w-9 place-items-center rounded-full bg-black/45 ring-1 ring-white/60">
+                                      <Play className="h-4 w-4 fill-current text-white" />
+                                    </span>
+                                  </span>
+                                  <span className="absolute right-1.5 top-1.5 flex items-center gap-1 rounded-full bg-accent px-1.5 py-0.5 font-cairo text-[11px] font-bold leading-none text-accent-foreground shadow-sm">
+                                    <Video className="h-3 w-3" />
+                                    ريل
+                                  </span>
+                                </>
+                              )}
                             </div>
                             <figcaption className="mt-1.5">
                               <a
