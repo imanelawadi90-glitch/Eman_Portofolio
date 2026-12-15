@@ -3,7 +3,7 @@ import { ArrowDown, FileText, Download } from "lucide-react";
 import heroBackground from "@/assets/hero-background.jpg";
 import writerPortrait from "@/assets/writer-portrait.jpg";
 
-const CV_URL = 'https://drive.google.com/file/d/1jIVnFfQ90oJqmVXIy64-KSf1WHqWkQax/view?usp=sharing';
+const CV_URL = '/ImanElawadi_Resume_20260901_115413_0000.pdf';
 
 const Hero = () => {
   return (
