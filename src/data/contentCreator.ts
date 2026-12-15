@@ -38,7 +38,7 @@ export const creatorFiles: CreatorFile[] = [
   {
     id: "af",
     name: "دار القوات الجوية",
-    role: "Content Strategist & Copywriter",
+    role: "Content Strategist, Copywriter & Scriptwriter",
     logo: afLogo,
     items: [
       { images: [pick(afImages, "women-01"), pick(afImages, "women-02"), pick(afImages, "women-03"), pick(afImages, "women-04")], href: "https://www.facebook.com/permalink.php?story_fbid=122227879640326971&id=61559809152700", ratio: "4/5" },
@@ -52,7 +52,7 @@ export const creatorFiles: CreatorFile[] = [
   {
     id: "nadi",
     name: "دار القوات الجوية - نادى النسور",
-    role: "Content Strategist & Copywriter",
+    role: "Content Strategist, Copywriter & Scriptwriter",
     logo: nadiLogo,
     items: [
       { images: [pick(nadiImages, "nadi-04")], href: "https://www.facebook.com/permalink.php?story_fbid=122129731683225717&id=61586771514160", ratio: "4/5" },
@@ -67,7 +67,7 @@ export const creatorFiles: CreatorFile[] = [
   {
     id: "museum",
     name: "متحف القوات الجوية المصرية",
-    role: "Content Strategist & Copywriter",
+    role: "Content Strategist, Copywriter & Scriptwriter",
     logo: museumLogo,
     items: [
       { images: [pick(museumImages, "m-01")], href: "https://www.facebook.com/permalink.php?story_fbid=1409212091255357&id=100064997371685", ratio: "4/5" },
@@ -83,7 +83,7 @@ export const creatorFiles: CreatorFile[] = [
   {
     id: "spec",
     name: "المستشفى الجوى التخصصى",
-    role: "Content Strategist & Copywriter",
+    role: "Content Strategist, Copywriter & Scriptwriter",
     logo: specLogo,
     items: [
       { images: [pick(specImages, "spec-01")], href: "https://www.facebook.com/permalink.php?story_fbid=122138076855220667&id=61586620026473", ratio: "4/5" },
@@ -94,7 +94,7 @@ export const creatorFiles: CreatorFile[] = [
   {
     id: "gen",
     name: "مستشفى الجوى العام",
-    role: "Content Strategist & Copywriter",
+    role: "Content Strategist, Copywriter & Scriptwriter",
     logo: genLogo,
     items: [
       { images: [pick(genImages, "gen-01")], href: "https://www.facebook.com/permalink.php?story_fbid=122128083735223505&id=61586705154878", ratio: "4/5" },
