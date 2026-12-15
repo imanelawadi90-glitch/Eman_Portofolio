@@ -1,55 +1,62 @@
-// Content creator section: the organizations she writes for, with her own
-// posts and reels embedded from their Facebook pages.
+// The organizations she writes for, as files: each one carries its logo,
+// its name and her role, and holds that organization's posts and reels.
 
-export interface CreatorEmbed {
-  src: string;
-  height: number;
+import afLogo from "@/assets/af-logo.jpg";
+import nadiLogo from "@/assets/nadi-logo.jpg";
+
+const afImages = import.meta.glob("/src/assets/af/*.jpg", { eager: true, import: "default" }) as Record<string, string>;
+const nadiImages = import.meta.glob("/src/assets/nadi/*.jpg", { eager: true, import: "default" }) as Record<string, string>;
+
+const pick = (mods: Record<string, string>, name: string): string => {
+  const hit = Object.entries(mods).find(([path]) => path.endsWith(`/${name}.jpg`));
+  return hit ? hit[1] : "";
+};
+
+export interface WorkItem {
+  images: string[];
+  href: string;
+  ratio: "4/5" | "9/16";
+  play?: boolean;
 }
 
-export interface CreatorBlock {
+export interface CreatorFile {
+  id: string;
   name: string;
   role: string;
-  embeds: CreatorEmbed[];
+  logo: string;
+  items: WorkItem[];
 }
 
-export const creatorBrands: string[] = [
-  "دار القوات الجوية",
-  "دار القوات الجوية - نادى النسور",
-  "متحف القوات الجوية المصرية",
-  "المستشفى الجوى التخصصى",
-  "مستشفى الجوى العام",
-  "مركز البحوث الطبية والطب التجديدي - Ecrrm",
-  "Egypt Genome - جينوم مصر",
-  "مركز النسور لذوي الهمم-زايد الطبي",
-  "مركز الإشراق الطبي لذوي الاحتياجات الخاصة",
-];
-
-export const creatorBlocks: CreatorBlock[] = [
+export const creatorFiles: CreatorFile[] = [
   {
+    id: "af",
     name: "دار القوات الجوية",
     role: "دوري: كتابة النص والكابشن · الشكل: كاروسيلات، ستاتيك، وريل",
-    embeds: [
-      { src: "https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fpermalink.php%3Fstory_fbid%3D122221767710326971%26id%3D61559809152700&width=350&show_text=true&height=540", height: 540 },
-      { src: "https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fpermalink.php%3Fstory_fbid%3D122221440644326971%26id%3D61559809152700&width=350&show_text=true&height=637", height: 637 },
-      { src: "https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fpermalink.php%3Fstory_fbid%3D122223982178326971%26id%3D61559809152700&width=350&show_text=true&height=655", height: 655 },
-      { src: "https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fpermalink.php%3Fstory_fbid%3D122227879640326971%26id%3D61559809152700&width=350&show_text=true&height=598", height: 598 },
-      { src: "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2F61559809152700%2Fvideos%2F1269997518176933%2F&width=350&show_text=true&height=896", height: 896 },
-      { src: "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1536341588167774%2F&width=350&show_text=true&height=896", height: 896 },
+    logo: afLogo,
+    items: [
+      { images: [pick(afImages, "lussial-01"), pick(afImages, "lussial-02"), pick(afImages, "lussial-03"), pick(afImages, "lussial-04"), pick(afImages, "lussial-05"), pick(afImages, "lussial-06"), pick(afImages, "lussial-07"), pick(afImages, "lussial-08")], href: "https://www.facebook.com/permalink.php?story_fbid=122221767710326971&id=61559809152700", ratio: "4/5" },
+      { images: [pick(afImages, "lorwa")], href: "https://www.facebook.com/permalink.php?story_fbid=122221440644326971&id=61559809152700", ratio: "4/5" },
+      { images: [pick(afImages, "fitness")], href: "https://www.facebook.com/permalink.php?story_fbid=122223982178326971&id=61559809152700", ratio: "4/5" },
+      { images: [pick(afImages, "women-01"), pick(afImages, "women-02"), pick(afImages, "women-03"), pick(afImages, "women-04")], href: "https://www.facebook.com/permalink.php?story_fbid=122227879640326971&id=61559809152700", ratio: "4/5" },
+      { images: [pick(afImages, "reel-activity")], href: "https://www.facebook.com/61559809152700/videos/1269997518176933/", ratio: "9/16", play: true },
+      { images: [pick(afImages, "reel-sports")], href: "https://www.facebook.com/reel/1536341588167774/", ratio: "9/16", play: true },
     ],
   },
   {
+    id: "nadi",
     name: "دار القوات الجوية - نادى النسور",
     role: "دوري: كتابة النص والكابشن · الشكل: كاروسيلات، ستاتيك، وريل",
-    embeds: [
-      { src: "https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fpermalink.php%3Fstory_fbid%3D122131841175225717%26id%3D61586771514160&width=350&show_text=true&height=668", height: 668 },
-      { src: "https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fpermalink.php%3Fstory_fbid%3D122131551183225717%26id%3D61586771514160&width=350&show_text=true&height=600", height: 600 },
-      { src: "https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fpermalink.php%3Fstory_fbid%3D122131258869225717%26id%3D61586771514160&width=350&show_text=true&height=704", height: 704 },
-      { src: "https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fpermalink.php%3Fstory_fbid%3D122129731683225717%26id%3D61586771514160&width=350&show_text=true&height=581", height: 581 },
-      { src: "https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fpermalink.php%3Fstory_fbid%3D122128669761225717%26id%3D61586771514160&width=350&show_text=true&height=633", height: 633 },
-      { src: "https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fpermalink.php%3Fstory_fbid%3D122130963369225717%26id%3D61586771514160&width=350&show_text=true&height=594", height: 594 },
-      { src: "https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fpermalink.php%3Fstory_fbid%3D122127993717225717%26id%3D61586771514160&width=350&show_text=true&height=614", height: 614 },
-      { src: "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F965100393172363%2F&width=350&show_text=true&height=796", height: 796 },
-      { src: "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F2036993820218275%2F&width=350&show_text=true&height=829", height: 829 },
+    logo: nadiLogo,
+    items: [
+      { images: [pick(nadiImages, "nadi-01")], href: "https://www.facebook.com/permalink.php?story_fbid=122131841175225717&id=61586771514160", ratio: "4/5" },
+      { images: [pick(nadiImages, "nadi-02")], href: "https://www.facebook.com/permalink.php?story_fbid=122131551183225717&id=61586771514160", ratio: "4/5" },
+      { images: [pick(nadiImages, "nadi-03")], href: "https://www.facebook.com/permalink.php?story_fbid=122131258869225717&id=61586771514160", ratio: "4/5" },
+      { images: [pick(nadiImages, "nadi-04")], href: "https://www.facebook.com/permalink.php?story_fbid=122129731683225717&id=61586771514160", ratio: "4/5" },
+      { images: [pick(nadiImages, "nadi-05")], href: "https://www.facebook.com/permalink.php?story_fbid=122128669761225717&id=61586771514160", ratio: "4/5" },
+      { images: [pick(nadiImages, "nadi-06")], href: "https://www.facebook.com/permalink.php?story_fbid=122130963369225717&id=61586771514160", ratio: "4/5" },
+      { images: [pick(nadiImages, "nadi-07")], href: "https://www.facebook.com/permalink.php?story_fbid=122127993717225717&id=61586771514160", ratio: "4/5" },
+      { images: [pick(nadiImages, "nadi-08")], href: "https://www.facebook.com/reel/965100393172363/", ratio: "9/16", play: true },
+      { images: [pick(nadiImages, "nadi-09")], href: "https://www.facebook.com/reel/2036993820218275/", ratio: "9/16", play: true },
     ],
   },
 ];

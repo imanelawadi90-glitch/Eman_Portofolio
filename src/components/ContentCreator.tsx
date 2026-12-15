@@ -1,83 +1,124 @@
-import { useEffect, useRef, useState } from "react";
-import { creatorBrands, creatorBlocks, type CreatorEmbed } from "@/data/contentCreator";
-import "./content-creator.css";
+import { useState } from "react";
+import { ChevronDown, ExternalLink, Play } from "lucide-react";
+import { creatorFiles } from "@/data/contentCreator";
 
-// Facebook's plugin renders at a fixed width, so on a narrow phone the card
-// would be clipped. Measure the slot and scale the frame down to fit instead.
-const Embed = ({ embed, title }: { embed: CreatorEmbed; title: string }) => {
-  const slot = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(1);
-
-  useEffect(() => {
-    const el = slot.current;
-    if (!el) return;
-    const update = () => setScale(Math.min(1, el.clientWidth / 350));
-    update();
-    if (typeof ResizeObserver === "undefined") {
-      window.addEventListener("resize", update);
-      return () => window.removeEventListener("resize", update);
-    }
-    const observer = new ResizeObserver(update);
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+const ContentCreator = () => {
+  const [openId, setOpenId] = useState<string | null>(null);
 
   return (
-    <div className="cc-embed" ref={slot} style={{ height: `${Math.round(embed.height * scale)}px` }}>
-      <iframe
-        src={embed.src}
-        title={title}
-        width="350"
-        height={embed.height}
-        style={{ width: "350px", height: `${embed.height}px`, transform: `scale(${scale})` }}
-        scrolling="no"
-        frameBorder="0"
-        allowFullScreen
-        allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-        loading="lazy"
-      />
-    </div>
+    <section id="content-creator" className="py-20 bg-background">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-12">
+          <h2 className="text-3xl md:text-4xl font-playfair font-bold text-primary mb-4">
+            Content Creator
+          </h2>
+          <div className="w-20 h-1 accent-gradient mx-auto" />
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {creatorFiles.map((file) => {
+            const open = openId === file.id;
+            return (
+              <div
+                key={file.id}
+                dir="rtl"
+                className={`overflow-hidden rounded-lg border bg-card transition-colors ${
+                  open ? "md:col-span-2 border-accent/60" : "border-border hover:border-accent/40"
+                }`}
+              >
+                <button
+                  type="button"
+                  onClick={() => setOpenId(open ? null : file.id)}
+                  aria-expanded={open}
+                  aria-controls={`file-${file.id}`}
+                  className="flex w-full items-center gap-4 p-4 text-right sm:p-5"
+                >
+                  <img
+                    src={file.logo}
+                    alt=""
+                    className="h-16 w-16 shrink-0 rounded-md object-cover ring-1 ring-border sm:h-20 sm:w-20"
+                  />
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-cairo text-base font-bold leading-snug text-primary sm:text-lg">
+                      {file.name}
+                    </span>
+                    <span className="mt-1 block font-cairo text-[11px] leading-relaxed text-muted-foreground sm:text-xs">
+                      {file.role}
+                    </span>
+                  </span>
+                  <ChevronDown
+                    className={`h-5 w-5 shrink-0 text-muted-foreground transition-transform ${
+                      open ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+
+                {open && (
+                  <div id={`file-${file.id}`} className="border-t border-border p-3 sm:p-5">
+                    <div className="mx-auto grid max-w-4xl grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
+                      {file.items.map((item, index) => {
+                        const carousel = item.images.length > 1;
+                        return (
+                          <figure
+                            key={index}
+                            className={carousel ? "col-span-full" : "col-span-1"}
+                          >
+                            <div
+                              className={
+                                carousel
+                                  ? item.images.length >= 6
+                                    ? "grid grid-cols-4 gap-1.5 sm:grid-cols-8"
+                                    : "grid grid-cols-2 gap-1.5 sm:grid-cols-4"
+                                  : "grid grid-cols-1"
+                              }
+                            >
+                              {item.images.map((src, i) => (
+                                <div
+                                  key={i}
+                                  className={`relative overflow-hidden rounded-md bg-secondary ${
+                                    item.ratio === "9/16" ? "aspect-[9/16]" : "aspect-[4/5]"
+                                  }`}
+                                >
+                                  <img
+                                    src={src}
+                                    alt=""
+                                    loading="lazy"
+                                    className="h-full w-full object-cover"
+                                  />
+                                  {item.play && (
+                                    <span className="absolute inset-0 grid place-items-center">
+                                      <span className="grid h-9 w-9 place-items-center rounded-full bg-primary/60 ring-1 ring-white/40">
+                                        <Play className="h-4 w-4 fill-current text-white" />
+                                      </span>
+                                    </span>
+                                  )}
+                                </div>
+                              ))}
+                            </div>
+                            <figcaption className="mt-1.5">
+                              <a
+                                href={item.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 font-cairo text-[11px] font-semibold text-accent hover:underline"
+                              >
+                                البوست الأصلي
+                                <ExternalLink className="h-3 w-3" />
+                              </a>
+                            </figcaption>
+                          </figure>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
   );
 };
-
-// The organizations she writes for, with her own posts and reels from their
-// Facebook pages. The block markup and styling come from the two pages built
-// for her, ported onto the site's own structure.
-const ContentCreator = () => (
-  <section id="content-creator" dir="rtl" className="cc-section">
-    <div className="cc-inner">
-      <div className="cc-heading">
-        <h2 className="cc-title">Content Creator</h2>
-        <div className="cc-rule" />
-      </div>
-
-      <div className="cc-kicker">
-        <span className="cc-bar" />
-        <span className="cc-line" />
-      </div>
-
-      <p className="cc-brands-label">اشتغلت مع</p>
-      <ul className="cc-brands">
-        {creatorBrands.map((brand) => (
-          <li key={brand}>{brand}</li>
-        ))}
-      </ul>
-
-      {creatorBlocks.map((block) => (
-        <section className="cc-block" key={block.name}>
-          <div className="cc-block-head">
-            <h3 className="cc-block-title">{block.name}</h3>
-            <p className="cc-role">{block.role}</p>
-          </div>
-          <div className="cc-embeds">
-            {block.embeds.map((embed) => (
-              <Embed key={embed.src} embed={embed} title={block.name} />
-            ))}
-          </div>
-        </section>
-      ))}
-    </div>
-  </section>
-);
 
 export default ContentCreator;
