@@ -6,12 +6,16 @@ import nadiLogo from "@/assets/nadi-logo.jpg";
 import museumLogo from "@/assets/museum-logo.jpg";
 import specLogo from "@/assets/spec-logo.jpg";
 import genLogo from "@/assets/gen-logo.jpg";
+import ecrrmLogo from "@/assets/ecrrm-logo.jpg";
+import genomeLogo from "@/assets/genome-logo.jpg";
 
 const afImages = import.meta.glob("/src/assets/af/*.jpg", { eager: true, import: "default" }) as Record<string, string>;
 const nadiImages = import.meta.glob("/src/assets/nadi/*.jpg", { eager: true, import: "default" }) as Record<string, string>;
 const museumImages = import.meta.glob("/src/assets/museum/*.jpg", { eager: true, import: "default" }) as Record<string, string>;
 const specImages = import.meta.glob("/src/assets/spec/*.jpg", { eager: true, import: "default" }) as Record<string, string>;
 const genImages = import.meta.glob("/src/assets/gen/*.jpg", { eager: true, import: "default" }) as Record<string, string>;
+const ecrrmImages = import.meta.glob("/src/assets/ecrrm/*.jpg", { eager: true, import: "default" }) as Record<string, string>;
+const genomeImages = import.meta.glob("/src/assets/genome/*.jpg", { eager: true, import: "default" }) as Record<string, string>;
 
 const pick = (mods: Record<string, string>, name: string): string => {
   const hit = Object.entries(mods).find(([path]) => path.endsWith(`/${name}.jpg`));
@@ -101,6 +105,33 @@ export const creatorFiles: CreatorFile[] = [
       { images: [pick(genImages, "gen-02")], href: "https://www.facebook.com/permalink.php?story_fbid=122128768071223505&id=61586705154878", ratio: "4/5" },
       { images: [pick(genImages, "gen-03")], href: "https://www.facebook.com/permalink.php?story_fbid=122129395071223505&id=61586705154878", ratio: "4/5" },
       { images: [pick(genImages, "gen-04")], href: "https://www.facebook.com/permalink.php?story_fbid=122128919181223505&id=61586705154878", ratio: "4/5" },
+    ],
+  },
+  {
+    id: "ecrrm",
+    name: "مركز البحوث الطبية والطب التجديدي - Ecrrm",
+    role: "Content Strategist & Copywriter",
+    logo: ecrrmLogo,
+    items: [
+      { images: [pick(ecrrmImages, "e-01")], href: "https://www.facebook.com/permalink.php?story_fbid=122130856149265590&id=61587967727582", ratio: "4/5" },
+      { images: [pick(ecrrmImages, "e-02")], href: "https://www.facebook.com/permalink.php?story_fbid=122130374505265590&id=61587967727582", ratio: "4/5" },
+      { images: [pick(ecrrmImages, "e-03")], href: "https://www.facebook.com/permalink.php?story_fbid=122130168387265590&id=61587967727582", ratio: "4/5" },
+      { images: [pick(ecrrmImages, "e-04")], href: "https://www.facebook.com/permalink.php?story_fbid=122129378895265590&id=61587967727582", ratio: "4/5" },
+      { images: [pick(ecrrmImages, "e-05")], href: "https://www.facebook.com/permalink.php?story_fbid=122127939867265590&id=61587967727582", ratio: "4/5" },
+    ],
+  },
+  {
+    id: "genome",
+    name: "Egypt Genome - جينوم مصر",
+    role: "Content Strategist & Copywriter",
+    logo: genomeLogo,
+    items: [
+      { images: [pick(genomeImages, "g-01")], href: "https://www.facebook.com/permalink.php?story_fbid=122266860176116185&id=61553485555592", ratio: "4/5" },
+      { images: [pick(genomeImages, "g-02")], href: "https://www.facebook.com/permalink.php?story_fbid=122259360632116185&id=61553485555592", ratio: "4/5" },
+      { images: [pick(genomeImages, "g-03")], href: "https://www.facebook.com/permalink.php?story_fbid=pfbid06BT9crd4SQZqcn9GvrRg4zXAbuB5fru1p2mv31m7XAvhqWYvZYnKXVKaXRzCT4awl&id=61553485555592", ratio: "4/5" },
+      { images: [pick(genomeImages, "g-04")], href: "https://www.facebook.com/permalink.php?story_fbid=pfbid02eEkcQ45vW3n7WjVGC66EbxrbEVPgb4y1PbG6PJdUFuE5Gy4LKBBdvjtDoEs7m2kwl&id=61553485555592", ratio: "4/5" },
+      { images: [pick(genomeImages, "g-05")], href: "https://www.facebook.com/permalink.php?story_fbid=122264278196116185&id=61553485555592", ratio: "4/5" },
+      { images: [pick(genomeImages, "g-06")], href: "https://www.facebook.com/permalink.php?story_fbid=pfbid0p2D8MaE9aY5RZ4o8JooTQ8UEGmbCWcYGUfUbpSmGRBUPUE5jVhRNpDyurpfJkenul&id=61553485555592", ratio: "4/5" },
     ],
   },
 ];
