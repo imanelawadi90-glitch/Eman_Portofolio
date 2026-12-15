@@ -136,6 +136,7 @@ export const creatorFiles: CreatorFile[] = [
       { images: [pick(genomeImages, "g-04")], href: "https://www.facebook.com/permalink.php?story_fbid=pfbid02eEkcQ45vW3n7WjVGC66EbxrbEVPgb4y1PbG6PJdUFuE5Gy4LKBBdvjtDoEs7m2kwl&id=61553485555592", ratio: "4/5" },
       { images: [pick(genomeImages, "g-05")], href: "https://www.facebook.com/permalink.php?story_fbid=122264278196116185&id=61553485555592", ratio: "4/5" },
       { images: [pick(genomeImages, "g-06")], href: "https://www.facebook.com/permalink.php?story_fbid=pfbid0p2D8MaE9aY5RZ4o8JooTQ8UEGmbCWcYGUfUbpSmGRBUPUE5jVhRNpDyurpfJkenul&id=61553485555592", ratio: "4/5" },
+      { images: [pick(genomeImages, "g-07")], href: "https://www.facebook.com/reel/1669344577447370", ratio: "9/16", play: true, tag: "Scriptwriter" },
     ],
   },
   {
