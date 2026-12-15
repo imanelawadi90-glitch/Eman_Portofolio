@@ -4,10 +4,14 @@
 import afLogo from "@/assets/af-logo.jpg";
 import nadiLogo from "@/assets/nadi-logo.jpg";
 import museumLogo from "@/assets/museum-logo.jpg";
+import specLogo from "@/assets/spec-logo.jpg";
+import genLogo from "@/assets/gen-logo.jpg";
 
 const afImages = import.meta.glob("/src/assets/af/*.jpg", { eager: true, import: "default" }) as Record<string, string>;
 const nadiImages = import.meta.glob("/src/assets/nadi/*.jpg", { eager: true, import: "default" }) as Record<string, string>;
 const museumImages = import.meta.glob("/src/assets/museum/*.jpg", { eager: true, import: "default" }) as Record<string, string>;
+const specImages = import.meta.glob("/src/assets/spec/*.jpg", { eager: true, import: "default" }) as Record<string, string>;
+const genImages = import.meta.glob("/src/assets/gen/*.jpg", { eager: true, import: "default" }) as Record<string, string>;
 
 const pick = (mods: Record<string, string>, name: string): string => {
   const hit = Object.entries(mods).find(([path]) => path.endsWith(`/${name}.jpg`));
@@ -74,6 +78,29 @@ export const creatorFiles: CreatorFile[] = [
       { images: [pick(museumImages, "m-06")], href: "https://www.facebook.com/permalink.php?story_fbid=1365851158924784&id=100064997371685", ratio: "9/16", play: true, tag: "Scriptwriter" },
       { images: [pick(museumImages, "m-07")], href: "https://www.facebook.com/permalink.php?story_fbid=1356051919904708&id=100064997371685", ratio: "4/5" },
       { images: [pick(museumImages, "m-08")], href: "https://www.facebook.com/reel/1076735954701597", ratio: "9/16", play: true, tag: "Scriptwriter" },
+    ],
+  },
+  {
+    id: "spec",
+    name: "المستشفى الجوى التخصصى",
+    role: "Content Strategist & Copywriter",
+    logo: specLogo,
+    items: [
+      { images: [pick(specImages, "spec-01")], href: "https://www.facebook.com/permalink.php?story_fbid=122138076855220667&id=61586620026473", ratio: "4/5" },
+      { images: [pick(specImages, "spec-02")], href: "https://www.facebook.com/permalink.php?story_fbid=122125094721220667&id=61586620026473", ratio: "4/5" },
+      { images: [pick(specImages, "spec-03")], href: "https://www.facebook.com/permalink.php?story_fbid=122141233833220667&id=61586620026473", ratio: "4/5" },
+    ],
+  },
+  {
+    id: "gen",
+    name: "مستشفى الجوى العام",
+    role: "Content Strategist & Copywriter",
+    logo: genLogo,
+    items: [
+      { images: [pick(genImages, "gen-01")], href: "https://www.facebook.com/permalink.php?story_fbid=122128083735223505&id=61586705154878", ratio: "4/5" },
+      { images: [pick(genImages, "gen-02")], href: "https://www.facebook.com/permalink.php?story_fbid=122128768071223505&id=61586705154878", ratio: "4/5" },
+      { images: [pick(genImages, "gen-03")], href: "https://www.facebook.com/permalink.php?story_fbid=122129395071223505&id=61586705154878", ratio: "4/5" },
+      { images: [pick(genImages, "gen-04")], href: "https://www.facebook.com/permalink.php?story_fbid=122128919181223505&id=61586705154878", ratio: "4/5" },
     ],
   },
 ];
