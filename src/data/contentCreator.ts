@@ -71,12 +71,11 @@ export const creatorFiles: CreatorFile[] = [
     logo: museumLogo,
     items: [
       { images: [pick(museumImages, "m-01")], href: "https://www.facebook.com/permalink.php?story_fbid=1409212091255357&id=100064997371685", ratio: "4/5" },
-      { images: [pick(museumImages, "m-02")], href: "https://www.facebook.com/permalink.php?story_fbid=1407567934753106&id=100064997371685", ratio: "4/5" },
       { images: [pick(museumImages, "m-03")], href: "https://www.facebook.com/permalink.php?story_fbid=1388671329976100&id=100064997371685", ratio: "4/5" },
       { images: [pick(museumImages, "m-04")], href: "https://www.facebook.com/permalink.php?story_fbid=1375162951326938&id=100064997371685", ratio: "4/5" },
       { images: [pick(museumImages, "m-05")], href: "https://www.facebook.com/permalink.php?story_fbid=1374341448075755&id=100064997371685", ratio: "4/5" },
-      { images: [pick(museumImages, "m-06")], href: "https://www.facebook.com/permalink.php?story_fbid=1365851158924784&id=100064997371685", ratio: "9/16", play: true, tag: "Scriptwriter" },
       { images: [pick(museumImages, "m-07")], href: "https://www.facebook.com/permalink.php?story_fbid=1356051919904708&id=100064997371685", ratio: "4/5" },
+      { images: [pick(museumImages, "m-06")], href: "https://www.facebook.com/permalink.php?story_fbid=1365851158924784&id=100064997371685", ratio: "9/16", play: true, tag: "Scriptwriter" },
       { images: [pick(museumImages, "m-08")], href: "https://www.facebook.com/reel/1076735954701597", ratio: "9/16", play: true, tag: "Scriptwriter" },
     ],
   },
