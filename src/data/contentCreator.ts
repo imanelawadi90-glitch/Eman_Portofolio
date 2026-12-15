@@ -127,7 +127,7 @@ export const creatorFiles: CreatorFile[] = [
   {
     id: "genome",
     name: "Egypt Genome - جينوم مصر",
-    role: "Content Strategist & Copywriter",
+    role: "Content Strategist, Copywriter & Scriptwriter",
     logo: genomeLogo,
     items: [
       { images: [pick(genomeImages, "g-01")], href: "https://www.facebook.com/permalink.php?story_fbid=122266860176116185&id=61553485555592", ratio: "4/5" },
