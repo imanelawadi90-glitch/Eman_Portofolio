@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ChevronDown, ExternalLink, Play } from "lucide-react";
+import { ChevronDown, ExternalLink, Play, Video } from "lucide-react";
 import { creatorFiles } from "@/data/contentCreator";
 
 const ContentCreator = () => {
@@ -86,11 +86,17 @@ const ContentCreator = () => {
                                     className="h-full w-full object-cover"
                                   />
                                   {item.play && (
-                                    <span className="absolute inset-0 grid place-items-center">
-                                      <span className="grid h-9 w-9 place-items-center rounded-full bg-primary/60 ring-1 ring-white/40">
-                                        <Play className="h-4 w-4 fill-current text-white" />
+                                    <>
+                                      <span className="absolute inset-0 grid place-items-center">
+                                        <span className="grid h-9 w-9 place-items-center rounded-full bg-black/45 ring-1 ring-white/60">
+                                          <Play className="h-4 w-4 fill-current text-white" />
+                                        </span>
                                       </span>
-                                    </span>
+                                      <span className="absolute right-1.5 top-1.5 flex items-center gap-1 rounded-full bg-accent px-1.5 py-0.5 font-cairo text-[11px] font-bold leading-none text-accent-foreground shadow-sm">
+                                        <Video className="h-3 w-3" />
+                                        ريل
+                                      </span>
+                                    </>
                                   )}
                                 </div>
                               ))}
