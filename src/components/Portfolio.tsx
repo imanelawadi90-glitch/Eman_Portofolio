@@ -27,8 +27,6 @@ const MemoizedPortfolioCard = memo(({ item, index, onEdit, onDelete }: {
   const platform = useMemo(() => getVideoPlatform(item.videoUrl), [item.videoUrl]);
   const posterUrl = useMemo(() => getPosterUrl(item.videoUrl), [item.videoUrl]);
   const fallbackColor = useMemo(() => getFallbackThumbnail(), []);
-  // Instagram embeds draw their own header, so the Featured badge would collide there
-  const showFeaturedBadge = item.featured && platform !== "Instagram";
   const [videoReady, setVideoReady] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
 
@@ -102,13 +100,6 @@ const MemoizedPortfolioCard = memo(({ item, index, onEdit, onDelete }: {
             </Badge>
           </div>
           
-          {showFeaturedBadge && (
-            <div className="absolute top-4 right-4 z-20">
-              <Badge className="bg-accent text-accent-foreground animate-pulse">
-                Featured
-              </Badge>
-            </div>
-          )}
         </div>
         
         {/* Card Content */}
