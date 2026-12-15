@@ -55,8 +55,13 @@ const ContentCreator = () => {
 
                 {open && (
                   <div id={`file-${file.id}`} className="border-t border-border p-3 sm:p-5">
-                    <div className="mx-auto grid max-w-4xl grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
-                      {file.items.map((item, index) => {
+                    {(() => {
+                      // Posts come first as one group, then the reels together,
+                      // so a post and a reel never share a row.
+                      const posts = file.items.filter((item) => item.ratio !== "9/16");
+                      const reels = file.items.filter((item) => item.ratio === "9/16");
+                      const grid = "mx-auto grid max-w-4xl grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4";
+                      const card = (item: (typeof file.items)[number], index: number) => {
                         // Every post is one card of the same shape; a carousel shows its cover.
                         const cover = item.images[0];
                         return (
@@ -66,12 +71,7 @@ const ContentCreator = () => {
                                 item.ratio === "9/16" ? "aspect-[9/16]" : "aspect-[4/5]"
                               }`}
                             >
-                              <img
-                                src={cover}
-                                alt=""
-                                loading="lazy"
-                                className="h-full w-full object-cover"
-                              />
+                              <img src={cover} alt="" loading="lazy" className="h-full w-full object-cover" />
                               {item.play && (
                                 <>
                                   <span className="absolute inset-0 grid place-items-center">
@@ -104,8 +104,18 @@ const ContentCreator = () => {
                             </figcaption>
                           </figure>
                         );
-                      })}
-                    </div>
+                      };
+                      return (
+                        <>
+                          {posts.length > 0 && <div className={grid}>{posts.map(card)}</div>}
+                          {reels.length > 0 && (
+                            <div className={`${grid} ${posts.length > 0 ? "mt-3 sm:mt-4" : ""}`}>
+                              {reels.map(card)}
+                            </div>
+                          )}
+                        </>
+                      );
+                    })()}
                   </div>
                 )}
               </div>
