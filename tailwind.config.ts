@@ -16,6 +16,7 @@ export default {
       fontFamily: {
         'playfair': ['Playfair Display', 'serif'],
         'inter': ['Inter', 'sans-serif'],
+        'cairo': ['Cairo', 'system-ui', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",
