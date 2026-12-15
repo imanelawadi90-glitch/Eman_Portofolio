@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ExternalLink, Calendar, Video, Plus, X, Save, Loader2, Play } from "lucide-react";
 import { useState, useEffect, useMemo, useCallback, memo } from "react";
+import MockWorkCard from "@/components/MockWorkCard";
 import { 
   portfolioVideos, 
   formatVideoUrl, 
@@ -346,13 +347,17 @@ const Portfolio = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {visiblePortfolioItems.length > 0 ? (
             visiblePortfolioItems.map((item, index) => (
-              <MemoizedPortfolioCard
-                key={item.id}
-                item={item}
-                index={index}
-                onEdit={handleEditArticle}
-                onDelete={handleDeleteArticle}
-              />
+              item.id === 31 ? (
+                <MockWorkCard key={item.id} item={item} />
+              ) : (
+                <MemoizedPortfolioCard
+                  key={item.id}
+                  item={item}
+                  index={index}
+                  onEdit={handleEditArticle}
+                  onDelete={handleDeleteArticle}
+                />
+              )
             ))
           ) : (
             <div className="col-span-2 text-center py-12">
