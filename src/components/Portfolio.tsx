@@ -26,6 +26,8 @@ const MemoizedPortfolioCard = memo(({ item, index, onEdit, onDelete }: {
   const formattedVideoUrl = useMemo(() => formatVideoUrl(item.videoUrl), [item.videoUrl]);
   const platform = useMemo(() => getVideoPlatform(item.videoUrl), [item.videoUrl]);
   const posterUrl = useMemo(() => getPosterUrl(item.videoUrl), [item.videoUrl]);
+  // Instagram's embed draws its own header strip; crop it away by shifting the frame up
+  const isInstagramEmbed = platform === "Instagram";
   const fallbackColor = useMemo(() => getFallbackThumbnail(), []);
   const [videoReady, setVideoReady] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
@@ -76,9 +78,11 @@ const MemoizedPortfolioCard = memo(({ item, index, onEdit, onDelete }: {
             <iframe
               src={formattedVideoUrl}
               title={item.title}
-              className={`relative z-10 w-full h-full transition-all duration-500 group-hover:scale-105 ${
-                videoReady ? 'opacity-100' : 'opacity-0'
-              }`}
+              className={`z-10 w-full transition-all duration-500 group-hover:scale-105 ${
+                isInstagramEmbed
+                  ? 'absolute inset-x-0 -top-14 h-[calc(100%+3.5rem)]'
+                  : 'relative h-full'
+              } ${videoReady ? 'opacity-100' : 'opacity-0'}`}
               frameBorder="0"
               allowFullScreen
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
