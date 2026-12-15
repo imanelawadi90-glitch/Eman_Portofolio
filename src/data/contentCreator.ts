@@ -40,7 +40,6 @@ export const creatorFiles: CreatorFile[] = [
       { images: [pick(afImages, "lussial-01"), pick(afImages, "lussial-02"), pick(afImages, "lussial-03"), pick(afImages, "lussial-04"), pick(afImages, "lussial-05"), pick(afImages, "lussial-06"), pick(afImages, "lussial-07"), pick(afImages, "lussial-08")], href: "https://www.facebook.com/permalink.php?story_fbid=122221767710326971&id=61559809152700", ratio: "4/5" },
       { images: [pick(afImages, "fitness")], href: "https://www.facebook.com/permalink.php?story_fbid=122223982178326971&id=61559809152700", ratio: "4/5" },
       { images: [pick(afImages, "reel-activity")], href: "https://www.facebook.com/61559809152700/videos/1269997518176933/", ratio: "9/16", play: true },
-      { images: [pick(afImages, "reel-sports")], href: "https://www.facebook.com/reel/1536341588167774/", ratio: "9/16", play: true },
     ],
   },
   {
