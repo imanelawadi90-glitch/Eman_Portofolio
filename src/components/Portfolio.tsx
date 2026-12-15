@@ -1,4 +1,3 @@
-import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -39,124 +38,99 @@ const MemoizedPortfolioCard = memo(({ item, index, onEdit, onDelete }: {
     return () => clearTimeout(timer);
   }, [videoReady]);
 
+  // Category = what was made; client = the account she writes for. Both are
+  // read off the item itself: the platform comes from the video URL.
+  const category =
+    platform === "Instagram" ? "ريلز" : platform === "YouTube" ? "فيديو يوتيوب" : platform === "Facebook" ? "فيديو فيسبوك" : "فيديو";
+
+  // Only what is true of the piece: her craft, the series when the title says so, and the length.
+  const cardTags = [
+    "سكريبت",
+    ...(item.publication === "Dolab" ? ["سلسلة Draft"] : []),
+    ...(item.duration ? [item.duration] : []),
+  ];
+
   return (
-    <Card 
-      className={`group hover:shadow-editorial transition-all duration-300 hover:scale-[1.02] animate-fade-in ${
-        item.featured ? 'ring-2 ring-accent/20 shadow-lg' : ''
-      }`}
+    <div
+      className="group flex h-full flex-col overflow-hidden rounded-lg border border-border bg-background transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-editorial animate-fade-in"
       style={{animationDelay: `${index * 0.1}s`}}
     >
-      <CardContent className="p-0">
-        {/* Video player */}
-        <div className="relative aspect-video bg-primary rounded-t-lg overflow-hidden">
-          {/* Poster sits underneath, so a slow embed shows something deliberate */}
-          <div className={`absolute inset-0 flex items-center justify-center ${fallbackColor}`}>
-            {posterUrl && (
-              <img
-                src={posterUrl}
-                alt=""
-                aria-hidden="true"
-                className="absolute inset-0 h-full w-full object-cover opacity-50"
-              />
-            )}
-            <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/80 to-primary/40" />
-            <div className="relative z-10 flex flex-col items-center gap-3 px-6 text-center">
-              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-accent text-accent-foreground shadow-accent">
-                <Play className="h-6 w-6" />
-              </span>
-              <p className="line-clamp-2 text-sm font-medium text-white">{item.title}</p>
-              <Button asChild size="sm" className="bg-accent text-accent-foreground hover:bg-accent/90">
-                <a href={item.videoUrl} target="_blank" rel="noopener noreferrer">
-                  <ExternalLink className="h-4 w-4 mr-1" />
-                  Watch on {platform}
-                </a>
-              </Button>
-            </div>
-          </div>
-
-          {!videoFailed && (
-            <iframe
-              src={formattedVideoUrl}
-              title={item.title}
-              className={`z-10 w-full transition-all duration-500 group-hover:scale-105 ${
-                isInstagramEmbed
-                  ? 'absolute inset-x-0 -top-14 h-[calc(100%+3.5rem)]'
-                  : 'relative h-full'
-              } ${videoReady ? 'opacity-100' : 'opacity-0'}`}
-              frameBorder="0"
-              allowFullScreen
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerPolicy="strict-origin-when-cross-origin"
-              sandbox="allow-scripts allow-same-origin allow-presentation allow-forms"
-              loading="lazy"
-              onLoad={() => setVideoReady(true)}
-              onError={() => setVideoFailed(true)}
+      {/* Thumbnail: the live player, so the work still plays on the card */}
+      <div className="relative aspect-video bg-primary overflow-hidden">
+        <div className={`absolute inset-0 flex items-center justify-center ${fallbackColor}`}>
+          {posterUrl && (
+            <img
+              src={posterUrl}
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 h-full w-full object-cover"
             />
           )}
-          
-          <div className="absolute top-4 left-4 z-20">
-            <Badge 
-              variant="secondary"
-              className={`bg-background/90 backdrop-blur-sm ${item.featured ? 'ring-1 ring-accent' : ''}`}
-            >
-              <Video className="h-3 w-3 mr-1" />
-              {item.duration || 'Video'}
+          <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/30 to-transparent" />
+          <div className="relative z-10 flex flex-col items-center gap-3 px-6 text-center">
+            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-accent text-accent-foreground shadow-accent">
+              <Play className="h-6 w-6" />
+            </span>
+          </div>
+        </div>
+
+        {!videoFailed && (
+          <iframe
+            src={formattedVideoUrl}
+            title={item.title}
+            className={`z-10 w-full transition-all duration-500 group-hover:scale-105 ${
+              isInstagramEmbed
+                ? 'absolute inset-x-0 -top-14 h-[calc(100%+3.5rem)]'
+                : 'relative h-full'
+            } ${videoReady ? 'opacity-100' : 'opacity-0'}`}
+            frameBorder="0"
+            allowFullScreen
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            sandbox="allow-scripts allow-same-origin allow-presentation allow-forms"
+            loading="lazy"
+            onLoad={() => setVideoReady(true)}
+            onError={() => setVideoFailed(true)}
+          />
+        )}
+      </div>
+
+      {/* Info: category, client, tags. No numbers anywhere. */}
+      <a
+        href={item.videoUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex flex-1 flex-col gap-5 p-6"
+      >
+        <div>
+          <p className="text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
+            {category}
+          </p>
+          <h3 className="mt-1.5 font-playfair text-xl font-semibold text-primary transition-colors group-hover:text-accent">
+            {item.publication}
+          </h3>
+        </div>
+
+        <div className="mt-auto flex flex-wrap gap-2">
+          {cardTags.map((tag) => (
+            <Badge key={tag} variant="outline" className="text-xs">
+              {tag}
             </Badge>
-          </div>
-          
+          ))}
         </div>
-        
-        {/* Card Content */}
-        <div className="p-6 space-y-4">
-          <div className="space-y-2">
-            <h3 className="text-xl font-playfair font-semibold text-primary line-clamp-2 group-hover:text-accent transition-colors">
-              {item.title}
-            </h3>
-            <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <span className="font-medium">{item.publication}</span>
-              <span>•</span>
-              <span>{platform}</span>
-            </div>
-          </div>
-          
-          {item.description && (
-            <p className="text-foreground/80 line-clamp-3 leading-relaxed">
-              {item.description}
-            </p>
-          )}
-          
-          <div className="flex flex-wrap gap-2">
-            {item.tags.map((tag, tagIndex) => (
-              <Badge 
-                key={tagIndex}
-                variant="outline" 
-                className="text-xs hover:bg-accent/10 transition-colors"
-              >
-                {tag}
-              </Badge>
-            ))}
-          </div>
-          
-          <div className="flex items-center justify-between pt-4 border-t border-border">
-            <div className="flex items-center gap-1 text-sm text-muted-foreground">
-              <Calendar className="h-3 w-3" />
-              {item.date}
-            </div>
-            <div className="flex gap-2">
-              <Button 
-                size="sm" 
-                variant="ghost"
-                className="text-accent hover:text-accent-foreground hover:bg-accent/10 transition-all"
-                onClick={() => window.open(item.videoUrl, '_blank')}
-              >
-                <ExternalLink className="h-4 w-4 mr-1" />
-                Open Original
-              </Button>
-            </div>
-          </div>
+
+        <div className="flex items-center justify-between border-t border-border pt-4 text-sm text-muted-foreground">
+          <span className="flex items-center gap-1">
+            <Calendar className="h-3 w-3" />
+            {item.date}
+          </span>
+          <span className="flex items-center gap-1 font-medium text-accent">
+            <ExternalLink className="h-4 w-4" />
+            Open Original
+          </span>
         </div>
-      </CardContent>
-    </Card>
+      </a>
+    </div>
   );
 });
 
