@@ -31,7 +31,7 @@ export const creatorFiles: CreatorFile[] = [
   {
     id: "af",
     name: "دار القوات الجوية",
-    role: "دوري: كتابة النص والكابشن · الشكل: كاروسيلات، ستاتيك، وريل",
+    role: "Content Strategist & Copywriter",
     logo: afLogo,
     items: [
       { images: [pick(afImages, "lussial-01"), pick(afImages, "lussial-02"), pick(afImages, "lussial-03"), pick(afImages, "lussial-04"), pick(afImages, "lussial-05"), pick(afImages, "lussial-06"), pick(afImages, "lussial-07"), pick(afImages, "lussial-08")], href: "https://www.facebook.com/permalink.php?story_fbid=122221767710326971&id=61559809152700", ratio: "4/5" },
@@ -45,7 +45,7 @@ export const creatorFiles: CreatorFile[] = [
   {
     id: "nadi",
     name: "دار القوات الجوية - نادى النسور",
-    role: "دوري: كتابة النص والكابشن · الشكل: كاروسيلات، ستاتيك، وريل",
+    role: "Content Strategist & Copywriter",
     logo: nadiLogo,
     items: [
       { images: [pick(nadiImages, "nadi-01")], href: "https://www.facebook.com/permalink.php?story_fbid=122131841175225717&id=61586771514160", ratio: "4/5" },
