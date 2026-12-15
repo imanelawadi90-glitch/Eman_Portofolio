@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowDown, FileText, Download } from "lucide-react";
 import heroBackground from "@/assets/hero-background.jpg";
 import writerPortrait from "@/assets/writer-portrait.jpg";
+import writerPortraitSm from "@/assets/writer-portrait-sm.jpg";
 
 const CV_URL = '/ImanElawadi_Resume_20260901_115413_0000.pdf';
 
@@ -77,7 +78,10 @@ const Hero = () => {
                   <div className="relative w-full h-full rounded-full overflow-hidden">
                     <img 
                       src={writerPortrait} 
+                      srcSet={`${writerPortraitSm} 640w, ${writerPortrait} 1245w`}
+                      sizes="(min-width: 640px) 288px, 256px"
                       alt="Iman Elawadi - content writer and scriptwriter"
+                      style={{ objectPosition: "63% 50%" }}
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                     />
                     
