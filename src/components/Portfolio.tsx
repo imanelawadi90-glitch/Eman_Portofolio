@@ -43,9 +43,10 @@ const MemoizedPortfolioCard = memo(({ item, index, onEdit, onDelete }: {
   const category =
     platform === "Instagram" ? "ريلز" : platform === "YouTube" ? "فيديو يوتيوب" : platform === "Facebook" ? "فيديو فيسبوك" : "فيديو";
 
-  // Only what is true of the piece: her craft, the series when the title says so, and the length.
+  // Her craft chip stays on every video except دولاب's, plus the series when
+  // the title says so, plus the length.
   const cardTags = [
-    "سكريبت",
+    ...(item.publication === "Dolab" ? [] : ["سكريبت"]),
     ...(item.publication === "Dolab" ? ["سلسلة Draft"] : []),
     ...(item.duration ? [item.duration] : []),
   ];
@@ -109,6 +110,11 @@ const MemoizedPortfolioCard = memo(({ item, index, onEdit, onDelete }: {
           <h3 className="mt-1.5 font-playfair text-xl font-semibold text-primary transition-colors group-hover:text-accent">
             {item.publication}
           </h3>
+          {item.description && (
+            <p className="mt-3 font-cairo text-sm leading-relaxed text-muted-foreground">
+              {item.description}
+            </p>
+          )}
         </div>
 
         <div className="mt-auto flex flex-wrap gap-2">
@@ -286,7 +292,7 @@ const Portfolio = () => {
         <div className="flex justify-center mb-12">
           <div className="w-full max-w-md">
             <Select value={selectedChannel} onValueChange={handleChannelFilter}>
-              <SelectTrigger className="w-full">
+              <SelectTrigger className="h-12 w-full rounded-md border-2 border-border bg-card px-4 text-base font-medium text-foreground shadow-sm transition-colors hover:border-accent/60 focus:ring-2 focus:ring-accent/40 focus:ring-offset-0 data-[state=open]:border-accent/60 [&>svg]:h-5 [&>svg]:w-5 [&>svg]:opacity-80">
                 <SelectValue placeholder="Filter by channel" />
               </SelectTrigger>
               <SelectContent>

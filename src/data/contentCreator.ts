@@ -10,6 +10,8 @@ import ecrrmLogo from "@/assets/ecrrm-logo.jpg";
 import genomeLogo from "@/assets/genome-logo.jpg";
 import eshraqLogo from "@/assets/eshraq-logo.jpg";
 import nosourLogo from "@/assets/nosour-logo.jpg";
+import cairotimetvLogo from "@/assets/cairotimetv-logo.jpg";
+import dolabLogo from "@/assets/dolab-logo.jpg";
 
 const afImages = import.meta.glob("/src/assets/af/*.jpg", { eager: true, import: "default" }) as Record<string, string>;
 const nadiImages = import.meta.glob("/src/assets/nadi/*.jpg", { eager: true, import: "default" }) as Record<string, string>;
@@ -20,6 +22,8 @@ const ecrrmImages = import.meta.glob("/src/assets/ecrrm/*.jpg", { eager: true, i
 const genomeImages = import.meta.glob("/src/assets/genome/*.jpg", { eager: true, import: "default" }) as Record<string, string>;
 const eshraqImages = import.meta.glob("/src/assets/eshraq/*.jpg", { eager: true, import: "default" }) as Record<string, string>;
 const nosourImages = import.meta.glob("/src/assets/nosour/*.jpg", { eager: true, import: "default" }) as Record<string, string>;
+const cairotimetvImages = import.meta.glob("/src/assets/cairotimetv/*.jpg", { eager: true, import: "default" }) as Record<string, string>;
+const dolabImages = import.meta.glob("/src/assets/dolab/*.jpg", { eager: true, import: "default" }) as Record<string, string>;
 
 const pick = (mods: Record<string, string>, name: string): string => {
   const hit = Object.entries(mods).find(([path]) => path.endsWith(`/${name}.jpg`));
@@ -40,6 +44,9 @@ export interface CreatorFile {
   role: string;
   logo: string;
   items: WorkItem[];
+  // "brands" marks the media-brand files that sit in their own group below
+  // the organizations, with extra breathing room between the two groups.
+  group?: "brands";
 }
 
 export const creatorFiles: CreatorFile[] = [
@@ -164,6 +171,34 @@ export const creatorFiles: CreatorFile[] = [
       { images: [pick(eshraqImages, "s-03")], href: "https://www.facebook.com/permalink.php?story_fbid=1414612477353068&id=100064129868050", ratio: "4/5" },
       { images: [pick(eshraqImages, "s-04")], href: "https://www.facebook.com/permalink.php?story_fbid=1442647874549528&id=100064129868050", ratio: "4/5" },
       { images: [pick(eshraqImages, "s-05")], href: "https://www.facebook.com/permalink.php?story_fbid=1399724598841856&id=100064129868050", ratio: "4/5" },
+    ],
+  },
+  {
+    id: "dolab",
+    name: "Dolab - دولاب",
+    role: "Content Strategist & Copywriter",
+    logo: dolabLogo,
+    group: "brands",
+    items: [
+      { images: [pick(dolabImages, "d-nolan")], href: "https://www.instagram.com/p/DbDzy2jjOvX/", ratio: "4/5" },
+      { images: [pick(dolabImages, "d-dark")], href: "https://www.instagram.com/p/DZXkrf5DChX/", ratio: "4/5" },
+      { images: [pick(dolabImages, "d-chernobyl")], href: "https://www.instagram.com/p/DZFlypZjD9P/", ratio: "4/5" },
+      { images: [pick(dolabImages, "d-plot")], href: "https://www.instagram.com/p/DcEGy3MjBhi/", ratio: "4/5" },
+      { images: [pick(dolabImages, "d-oneplace")], href: "https://www.instagram.com/p/DdT7coHDn2s/", ratio: "4/5" },
+      { images: [pick(dolabImages, "d-kdrama")], href: "https://www.instagram.com/p/DemXyXzDCVR/", ratio: "4/5" },
+    ],
+  },
+  {
+    id: "cairotimetv",
+    name: "Cairo Time - كايرو تايم",
+    role: "Content Strategist & Copywriter",
+    logo: cairotimetvLogo,
+    group: "brands",
+    items: [
+      { images: [pick(cairotimetvImages, "ct-politics")], href: "https://www.instagram.com/p/DfF0xNpDUQz/", ratio: "4/5" },
+      { images: [pick(cairotimetvImages, "ct-crusades")], href: "https://www.instagram.com/p/Dew6NVtDdK4/", ratio: "4/5" },
+      { images: [pick(cairotimetvImages, "ct-history")], href: "https://www.instagram.com/p/DfKe-Q4jTPm/", ratio: "4/5" },
+      { images: [pick(cairotimetvImages, "ct-waze")], href: "https://www.instagram.com/p/DfXaTCzDX-i/", ratio: "4/5" },
     ],
   },
 ];
