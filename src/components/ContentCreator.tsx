@@ -85,6 +85,11 @@ const ContentCreator = () => {
                                   </span>
                                 </>
                               )}
+                              {item.tag && (
+                                <span className="absolute left-1.5 top-1.5 rounded-full border border-accent/70 bg-black/55 px-1.5 py-0.5 font-cairo text-[9px] font-bold uppercase leading-none tracking-wide text-accent">
+                                  {item.tag}
+                                </span>
+                              )}
                             </div>
                             <figcaption className="mt-1.5">
                               <a

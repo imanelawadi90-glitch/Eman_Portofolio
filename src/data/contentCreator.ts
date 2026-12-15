@@ -3,9 +3,11 @@
 
 import afLogo from "@/assets/af-logo.jpg";
 import nadiLogo from "@/assets/nadi-logo.jpg";
+import museumLogo from "@/assets/museum-logo.jpg";
 
 const afImages = import.meta.glob("/src/assets/af/*.jpg", { eager: true, import: "default" }) as Record<string, string>;
 const nadiImages = import.meta.glob("/src/assets/nadi/*.jpg", { eager: true, import: "default" }) as Record<string, string>;
+const museumImages = import.meta.glob("/src/assets/museum/*.jpg", { eager: true, import: "default" }) as Record<string, string>;
 
 const pick = (mods: Record<string, string>, name: string): string => {
   const hit = Object.entries(mods).find(([path]) => path.endsWith(`/${name}.jpg`));
@@ -17,6 +19,7 @@ export interface WorkItem {
   href: string;
   ratio: "4/5" | "9/16";
   play?: boolean;
+  tag?: string;
 }
 
 export interface CreatorFile {
@@ -55,6 +58,22 @@ export const creatorFiles: CreatorFile[] = [
       { images: [pick(nadiImages, "nadi-07")], href: "https://www.facebook.com/permalink.php?story_fbid=122127993717225717&id=61586771514160", ratio: "4/5" },
       { images: [pick(nadiImages, "nadi-08")], href: "https://www.facebook.com/reel/965100393172363/", ratio: "9/16", play: true },
       { images: [pick(nadiImages, "nadi-09")], href: "https://www.facebook.com/reel/2036993820218275/", ratio: "9/16", play: true },
+    ],
+  },
+  {
+    id: "museum",
+    name: "متحف القوات الجوية المصرية",
+    role: "Content Strategist & Copywriter",
+    logo: museumLogo,
+    items: [
+      { images: [pick(museumImages, "m-01")], href: "https://www.facebook.com/permalink.php?story_fbid=1409212091255357&id=100064997371685", ratio: "4/5" },
+      { images: [pick(museumImages, "m-02")], href: "https://www.facebook.com/permalink.php?story_fbid=1407567934753106&id=100064997371685", ratio: "4/5" },
+      { images: [pick(museumImages, "m-03")], href: "https://www.facebook.com/permalink.php?story_fbid=1388671329976100&id=100064997371685", ratio: "4/5" },
+      { images: [pick(museumImages, "m-04")], href: "https://www.facebook.com/permalink.php?story_fbid=1375162951326938&id=100064997371685", ratio: "4/5" },
+      { images: [pick(museumImages, "m-05")], href: "https://www.facebook.com/permalink.php?story_fbid=1374341448075755&id=100064997371685", ratio: "4/5" },
+      { images: [pick(museumImages, "m-06")], href: "https://www.facebook.com/permalink.php?story_fbid=1365851158924784&id=100064997371685", ratio: "9/16", play: true, tag: "Scriptwriter" },
+      { images: [pick(museumImages, "m-07")], href: "https://www.facebook.com/permalink.php?story_fbid=1356051919904708&id=100064997371685", ratio: "4/5" },
+      { images: [pick(museumImages, "m-08")], href: "https://www.facebook.com/reel/1076735954701597", ratio: "9/16", play: true, tag: "Scriptwriter" },
     ],
   },
 ];
