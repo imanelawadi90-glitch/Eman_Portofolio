@@ -119,9 +119,11 @@ const MemoizedPortfolioCard = memo(({ item, index, onEdit, onDelete }: {
             </div>
           </div>
           
-          <p className="text-foreground/80 line-clamp-3 leading-relaxed">
-            {item.description}
-          </p>
+          {item.description && (
+            <p className="text-foreground/80 line-clamp-3 leading-relaxed">
+              {item.description}
+            </p>
+          )}
           
           <div className="flex flex-wrap gap-2">
             {item.tags.map((tag, tagIndex) => (
