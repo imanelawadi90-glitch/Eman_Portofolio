@@ -36,9 +36,11 @@ const ContentCreator = () => {
             <span className="block font-cairo text-base font-bold leading-snug text-primary sm:text-lg">
               {file.name}
             </span>
-            <span className="mt-1 block font-cairo text-[11px] leading-relaxed text-muted-foreground sm:text-xs">
-              {file.role}
-            </span>
+            {file.group !== "brands" && (
+              <span className="mt-1 block font-cairo text-[11px] leading-relaxed text-muted-foreground sm:text-xs">
+                {file.role}
+              </span>
+            )}
           </span>
           <ChevronDown
             className={`h-5 w-5 shrink-0 text-muted-foreground transition-transform ${
