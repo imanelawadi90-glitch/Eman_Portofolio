@@ -8,6 +8,8 @@ import specLogo from "@/assets/spec-logo.jpg";
 import genLogo from "@/assets/gen-logo.jpg";
 import ecrrmLogo from "@/assets/ecrrm-logo.jpg";
 import genomeLogo from "@/assets/genome-logo.jpg";
+import eshraqLogo from "@/assets/eshraq-logo.jpg";
+import nosourLogo from "@/assets/nosour-logo.jpg";
 
 const afImages = import.meta.glob("/src/assets/af/*.jpg", { eager: true, import: "default" }) as Record<string, string>;
 const nadiImages = import.meta.glob("/src/assets/nadi/*.jpg", { eager: true, import: "default" }) as Record<string, string>;
@@ -16,6 +18,8 @@ const specImages = import.meta.glob("/src/assets/spec/*.jpg", { eager: true, imp
 const genImages = import.meta.glob("/src/assets/gen/*.jpg", { eager: true, import: "default" }) as Record<string, string>;
 const ecrrmImages = import.meta.glob("/src/assets/ecrrm/*.jpg", { eager: true, import: "default" }) as Record<string, string>;
 const genomeImages = import.meta.glob("/src/assets/genome/*.jpg", { eager: true, import: "default" }) as Record<string, string>;
+const eshraqImages = import.meta.glob("/src/assets/eshraq/*.jpg", { eager: true, import: "default" }) as Record<string, string>;
+const nosourImages = import.meta.glob("/src/assets/nosour/*.jpg", { eager: true, import: "default" }) as Record<string, string>;
 
 const pick = (mods: Record<string, string>, name: string): string => {
   const hit = Object.entries(mods).find(([path]) => path.endsWith(`/${name}.jpg`));
@@ -132,6 +136,33 @@ export const creatorFiles: CreatorFile[] = [
       { images: [pick(genomeImages, "g-04")], href: "https://www.facebook.com/permalink.php?story_fbid=pfbid02eEkcQ45vW3n7WjVGC66EbxrbEVPgb4y1PbG6PJdUFuE5Gy4LKBBdvjtDoEs7m2kwl&id=61553485555592", ratio: "4/5" },
       { images: [pick(genomeImages, "g-05")], href: "https://www.facebook.com/permalink.php?story_fbid=122264278196116185&id=61553485555592", ratio: "4/5" },
       { images: [pick(genomeImages, "g-06")], href: "https://www.facebook.com/permalink.php?story_fbid=pfbid0p2D8MaE9aY5RZ4o8JooTQ8UEGmbCWcYGUfUbpSmGRBUPUE5jVhRNpDyurpfJkenul&id=61553485555592", ratio: "4/5" },
+    ],
+  },
+  {
+    id: "eshraq",
+    name: "مركز الإشراق الطبي لذوي الاحتياجات الخاصة",
+    role: "Content Strategist & Copywriter",
+    logo: eshraqLogo,
+    items: [
+      { images: [pick(eshraqImages, "s-01")], href: "https://www.facebook.com/permalink.php?story_fbid=1421420360005613&id=100064129868050", ratio: "4/5" },
+      { images: [pick(eshraqImages, "s-02")], href: "https://www.facebook.com/permalink.php?story_fbid=1417155243765458&id=100064129868050", ratio: "4/5" },
+      { images: [pick(eshraqImages, "s-03")], href: "https://www.facebook.com/permalink.php?story_fbid=1414612477353068&id=100064129868050", ratio: "4/5" },
+      { images: [pick(eshraqImages, "s-04")], href: "https://www.facebook.com/permalink.php?story_fbid=1442647874549528&id=100064129868050", ratio: "4/5" },
+      { images: [pick(eshraqImages, "s-05")], href: "https://www.facebook.com/permalink.php?story_fbid=1399724598841856&id=100064129868050", ratio: "4/5" },
+    ],
+  },
+  {
+    id: "nosour",
+    name: "مركز النسور لذوي الهمم-زايد الطبي",
+    role: "Content Strategist & Copywriter",
+    logo: nosourLogo,
+    items: [
+      { images: [pick(nosourImages, "n-01")], href: "https://www.facebook.com/permalink.php?story_fbid=1578543700980023&id=100064732237048", ratio: "4/5" },
+      { images: [pick(nosourImages, "n-02")], href: "https://www.facebook.com/permalink.php?story_fbid=1563592909141769&id=100064732237048", ratio: "4/5" },
+      { images: [pick(nosourImages, "n-03")], href: "https://www.facebook.com/permalink.php?story_fbid=1538132855021108&id=100064732237048", ratio: "4/5" },
+      { images: [pick(nosourImages, "n-04")], href: "https://www.facebook.com/permalink.php?story_fbid=1551692720331788&id=100064732237048", ratio: "4/5" },
+      { images: [pick(nosourImages, "n-05")], href: "https://www.facebook.com/permalink.php?story_fbid=1616709833830076&id=100064732237048", ratio: "4/5" },
+      { images: [pick(nosourImages, "n-06")], href: "https://www.facebook.com/permalink.php?story_fbid=1596175922550134&id=100064732237048", ratio: "4/5" },
     ],
   },
 ];
