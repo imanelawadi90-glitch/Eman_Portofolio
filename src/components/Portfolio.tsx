@@ -141,7 +141,7 @@ const InstagramCardFrame = ({ src, title, eager }: { src: string; title: string;
           allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
           referrerPolicy="strict-origin-when-cross-origin"
           sandbox="allow-scripts allow-same-origin allow-presentation allow-forms allow-popups"
-          loading="eager"
+          loading="lazy"
         />
       )}
       <div
