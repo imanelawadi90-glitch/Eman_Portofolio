@@ -88,38 +88,51 @@ const INSTAGRAM_EMBED_WIDTH = 356;
 const INSTAGRAM_EMBED_HEIGHT = 583;
 const INSTAGRAM_HEADER = 140;
 
-// Instagram's embed is about 1.5 MB of Instagram's own files. The cards that use
-// it only exist after "Load More", so without this the download starts the
-// moment she reaches them. A 1x1 hidden frame fetches the first reel's embed
-// once the page itself is loaded, so Instagram's files are already in the
-// browser cache when a real card appears.
-const InstagramEmbedWarmer = ({ src }: { src: string }) => {
-  const [warm, setWarm] = useState(false);
+// Instagram's embed is about 1.5 MB of Instagram's own files, and it costs
+// about 2.3 s from a cold cache. The cards are only created when she reaches
+// them, so without this the download starts at the worst moment. These 1x1
+// hidden frames fetch the embeds of the Instagram cards that are on the page,
+// one after another, so the files are cached before a card is touched.
+const InstagramEmbedWarmer = ({ urls }: { urls: string[] }) => {
+  const [armed, setArmed] = useState(false);
+  const [count, setCount] = useState(0);
+  const limit = Math.min(urls.length, 24);
 
   useEffect(() => {
-    const go = () => setWarm(true);
     let timer = 0;
+    const go = () => setArmed(true);
     if (document.readyState === "complete") {
-      timer = window.setTimeout(go, 1200);
-    } else {
-      const onLoad = () => { timer = window.setTimeout(go, 1200); };
-      window.addEventListener("load", onLoad, { once: true });
-      return () => { window.removeEventListener("load", onLoad); window.clearTimeout(timer); };
+      timer = window.setTimeout(go, 800);
+      return () => window.clearTimeout(timer);
     }
-    return () => window.clearTimeout(timer);
+    const onLoad = () => { timer = window.setTimeout(go, 800); };
+    window.addEventListener("load", onLoad, { once: true });
+    return () => { window.removeEventListener("load", onLoad); window.clearTimeout(timer); };
   }, []);
 
-  if (!warm) return null;
+  // One at a time, so the warm-up never competes with the page or with her tap.
+  useEffect(() => {
+    if (!armed || count >= limit) return;
+    const timer = window.setTimeout(() => setCount((c) => c + 1), 600);
+    return () => window.clearTimeout(timer);
+  }, [armed, count, limit]);
+
+  if (!armed || count === 0) return null;
   return (
-    <iframe
-      src={src}
-      title=""
-      aria-hidden="true"
-      tabIndex={-1}
-      loading="eager"
-      sandbox="allow-scripts allow-same-origin"
-      style={{ position: "fixed", left: -9999, top: 0, width: 1, height: 1, opacity: 0, pointerEvents: "none", border: 0 }}
-    />
+    <>
+      {urls.slice(0, count).map((u) => (
+        <iframe
+          key={u}
+          src={u}
+          title=""
+          aria-hidden="true"
+          tabIndex={-1}
+          loading="eager"
+          sandbox="allow-scripts allow-same-origin"
+          style={{ position: "fixed", left: -9999, top: 0, width: 1, height: 1, opacity: 0, pointerEvents: "none", border: 0 }}
+        />
+      ))}
+    </>
   );
 };
 
@@ -361,12 +374,15 @@ const Portfolio = () => {
     [visiblePortfolioItems]
   );
 
-  // The first Instagram reel in the whole list: its embed is fetched quietly in
-  // the background so Instagram's files are cached before any card needs them.
-  const firstInstagramUrl = useMemo(() => {
-    const item = portfolioItems.find((it) => getVideoPlatform(it.videoUrl) === "Instagram");
-    return item ? formatVideoUrl(item.videoUrl) : null;
-  }, [portfolioItems]);
+  // Every Instagram card currently on the page gets its embed fetched quietly in
+  // the background, so Instagram's files are cached before she reaches it.
+  const instagramUrls = useMemo(
+    () =>
+      visiblePortfolioItems
+        .filter((it) => getVideoPlatform(it.videoUrl) === "Instagram")
+        .map((it) => formatVideoUrl(it.videoUrl)),
+    [visiblePortfolioItems]
+  );
 
   const hasMoreItems = visibleItems < filteredItems.length;
   
@@ -547,7 +563,7 @@ const Portfolio = () => {
           </div>
         )}
 
-        {firstInstagramUrl && <InstagramEmbedWarmer src={firstInstagramUrl} />}
+        <InstagramEmbedWarmer urls={instagramUrls} />
 
         {/* Portfolio Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
