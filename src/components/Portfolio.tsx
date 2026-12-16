@@ -88,54 +88,6 @@ const INSTAGRAM_EMBED_WIDTH = 356;
 const INSTAGRAM_EMBED_HEIGHT = 583;
 const INSTAGRAM_HEADER = 140;
 
-// Instagram's embed is about 1.5 MB of Instagram's own files, and it costs
-// about 2.3 s from a cold cache. The cards are only created when she reaches
-// them, so without this the download starts at the worst moment. These 1x1
-// hidden frames fetch the embeds of the Instagram cards that are on the page,
-// one after another, so the files are cached before a card is touched.
-const InstagramEmbedWarmer = ({ urls }: { urls: string[] }) => {
-  const [armed, setArmed] = useState(false);
-  const [count, setCount] = useState(0);
-  const limit = Math.min(urls.length, 24);
-
-  useEffect(() => {
-    let timer = 0;
-    const go = () => setArmed(true);
-    if (document.readyState === "complete") {
-      timer = window.setTimeout(go, 800);
-      return () => window.clearTimeout(timer);
-    }
-    const onLoad = () => { timer = window.setTimeout(go, 800); };
-    window.addEventListener("load", onLoad, { once: true });
-    return () => { window.removeEventListener("load", onLoad); window.clearTimeout(timer); };
-  }, []);
-
-  // One at a time, so the warm-up never competes with the page or with her tap.
-  useEffect(() => {
-    if (!armed || count >= limit) return;
-    const timer = window.setTimeout(() => setCount((c) => c + 1), 600);
-    return () => window.clearTimeout(timer);
-  }, [armed, count, limit]);
-
-  if (!armed || count === 0) return null;
-  return (
-    <>
-      {urls.slice(0, count).map((u) => (
-        <iframe
-          key={u}
-          src={u}
-          title=""
-          aria-hidden="true"
-          tabIndex={-1}
-          loading="eager"
-          sandbox="allow-scripts allow-same-origin"
-          style={{ position: "fixed", left: -9999, top: 0, width: 1, height: 1, opacity: 0, pointerEvents: "none", border: 0 }}
-        />
-      ))}
-    </>
-  );
-};
-
 const InstagramCardFrame = ({ src, title, eager }: { src: string; title: string; eager?: boolean }) => {
   const boxRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0);
@@ -189,7 +141,7 @@ const InstagramCardFrame = ({ src, title, eager }: { src: string; title: string;
           allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
           referrerPolicy="strict-origin-when-cross-origin"
           sandbox="allow-scripts allow-same-origin allow-presentation allow-forms allow-popups"
-          loading={eager ? "eager" : "lazy"}
+          loading="eager"
         />
       )}
       <div
@@ -374,15 +326,6 @@ const Portfolio = () => {
     [visiblePortfolioItems]
   );
 
-  // Every Instagram card currently on the page gets its embed fetched quietly in
-  // the background, so Instagram's files are cached before she reaches it.
-  const instagramUrls = useMemo(
-    () =>
-      visiblePortfolioItems
-        .filter((it) => getVideoPlatform(it.videoUrl) === "Instagram")
-        .map((it) => formatVideoUrl(it.videoUrl)),
-    [visiblePortfolioItems]
-  );
 
   const hasMoreItems = visibleItems < filteredItems.length;
   
@@ -562,8 +505,6 @@ const Portfolio = () => {
             </div>
           </div>
         )}
-
-        <InstagramEmbedWarmer urls={instagramUrls} />
 
         {/* Portfolio Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
