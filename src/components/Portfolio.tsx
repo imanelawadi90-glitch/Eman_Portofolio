@@ -29,14 +29,6 @@ const MemoizedPortfolioCard = memo(({ item, index, onEdit, onDelete }: {
   const isInstagramEmbed = platform === "Instagram";
   const fallbackColor = useMemo(() => getFallbackThumbnail(), []);
   const [videoReady, setVideoReady] = useState(false);
-  const [videoFailed, setVideoFailed] = useState(false);
-
-  // If the embed never loads, swap in a deliberate poster instead of a grey box
-  useEffect(() => {
-    if (videoReady) return;
-    const timer = setTimeout(() => setVideoFailed(true), 9000);
-    return () => clearTimeout(timer);
-  }, [videoReady]);
 
   // Category = what was made; client = the account she writes for. Both are
   // read off the item itself: the platform comes from the video URL.
@@ -58,7 +50,7 @@ const MemoizedPortfolioCard = memo(({ item, index, onEdit, onDelete }: {
     >
       {/* Thumbnail: the live player, so the work still plays on the card */}
       <div className="relative aspect-video bg-primary overflow-hidden">
-        <div className={`absolute inset-0 flex items-center justify-center ${fallbackColor}`}>
+        <div className={`pointer-events-none absolute inset-0 flex items-center justify-center transition-opacity duration-500 ${videoReady ? "opacity-0" : "opacity-100"} ${fallbackColor}`}>
           {posterUrl && (
             <img
               src={posterUrl}
@@ -75,25 +67,22 @@ const MemoizedPortfolioCard = memo(({ item, index, onEdit, onDelete }: {
           </div>
         </div>
 
-        {!videoFailed && (
-          <iframe
-            src={formattedVideoUrl}
-            title={item.title}
-            className={`z-10 w-full transition-all duration-500 group-hover:scale-105 ${
-              isInstagramEmbed
-                ? 'absolute inset-x-0 -top-14 h-[calc(100%+3.5rem)]'
-                : 'relative h-full'
-            } ${videoReady ? 'opacity-100' : 'opacity-0'}`}
-            frameBorder="0"
-            allowFullScreen
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerPolicy="strict-origin-when-cross-origin"
-            sandbox="allow-scripts allow-same-origin allow-presentation allow-forms"
-            loading="lazy"
-            onLoad={() => setVideoReady(true)}
-            onError={() => setVideoFailed(true)}
-          />
-        )}
+        <iframe
+          src={formattedVideoUrl}
+          title={item.title}
+          className={`z-10 w-full transition-transform duration-500 group-hover:scale-105 ${
+            isInstagramEmbed
+              ? 'absolute inset-x-0 -top-14 h-[calc(100%+3.5rem)]'
+              : 'relative h-full'
+          }`}
+          frameBorder="0"
+          allowFullScreen
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerPolicy="strict-origin-when-cross-origin"
+          sandbox="allow-scripts allow-same-origin allow-presentation allow-forms"
+          loading="lazy"
+          onLoad={() => setVideoReady(true)}
+        />
       </div>
 
       {/* Info: category, client, tags. No numbers anywhere. */}
