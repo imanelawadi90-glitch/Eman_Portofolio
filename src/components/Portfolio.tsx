@@ -146,18 +146,9 @@ const MemoizedPortfolioCard = memo(({ item, index, onEdit, onDelete, onPlay }: {
   // tap on the card starts the video in place, the way YouTube already does.
   const isPlatformEmbed = platform === "Facebook" || platform === "Instagram";
 
-  // Category = what was made; client = the account she writes for. Both are
-  // read off the item itself: the platform comes from the video URL.
-  const category =
-    platform === "Instagram" ? "ريلز" : platform === "YouTube" ? "فيديو يوتيوب" : platform === "Facebook" ? "فيديو فيسبوك" : "فيديو";
-
-  // Her craft chip stays on every video except دولاب's, plus the series when
-  // the title says so, plus the length.
-  const cardTags = [
-    ...(item.publication === "Dolab" ? [] : ["سكريبت"]),
-    ...(item.publication === "Dolab" ? ["سلسلة Draft"] : []),
-    ...(item.duration ? [item.duration] : []),
-  ];
+  // The card shows the work itself: title, her words, the length, the date.
+  // No platform label and no craft chips.
+  const cardTags = [...(item.duration ? [item.duration] : [])];
 
   return (
     <div
@@ -222,10 +213,7 @@ const MemoizedPortfolioCard = memo(({ item, index, onEdit, onDelete, onPlay }: {
         className="flex flex-1 flex-col gap-5 p-6"
       >
         <div>
-          <p className="text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
-            {category}
-          </p>
-          <h3 className="mt-1.5 font-playfair text-xl font-semibold text-primary transition-colors group-hover:text-accent">
+          <h3 className="font-playfair text-xl font-semibold text-primary transition-colors group-hover:text-accent">
             {item.publication}
           </h3>
           {item.description && (
