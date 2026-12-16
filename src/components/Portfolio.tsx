@@ -5,7 +5,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ExternalLink, Calendar, Video, Plus, X, Save, Loader2, Play } from "lucide-react";
-import { useState, useEffect, useMemo, useCallback, memo } from "react";
+import { useState, useEffect, useMemo, useCallback, useRef, memo } from "react";
 import { 
   portfolioVideos, 
   formatVideoUrl, 
@@ -15,20 +15,73 @@ import {
   type PortfolioItem 
 } from "@/data/videos";
 
+// The Facebook plugin draws its video at the size its own URL asks for, so the
+// iframe is set to the exact size of the player box and the plugin is told that
+// same size. No scaling: the video fills the frame with no white gutter.
+const PlayerFrame = ({
+  buildSrc,
+  title,
+  className,
+}: {
+  buildSrc: (w: number, h: number) => string;
+  title: string;
+  className?: string;
+}) => {
+  const boxRef = useRef<HTMLDivElement>(null);
+  const [size, setSize] = useState<{ w: number; h: number } | null>(null);
+
+  useEffect(() => {
+    const el = boxRef.current;
+    if (!el) return;
+    const update = () => {
+      const w = Math.round(el.clientWidth);
+      const h = Math.round(el.clientHeight);
+      setSize((prev) => (prev && prev.w === w && prev.h === h ? prev : { w, h }));
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={boxRef}
+      className={`relative w-full overflow-hidden rounded-lg bg-black ${className ?? ""}`}
+    >
+      {size && (
+        <iframe
+          key={`${size.w}x${size.h}`}
+          src={buildSrc(size.w, size.h)}
+          title={title}
+          style={{ width: size.w, height: size.h }}
+          className="absolute left-0 top-0 border-0"
+          allowFullScreen
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerPolicy="strict-origin-when-cross-origin"
+          sandbox="allow-scripts allow-same-origin allow-presentation allow-forms allow-popups"
+        />
+      )}
+    </div>
+  );
+};
+
 // Memoized Portfolio Card Component
-const MemoizedPortfolioCard = memo(({ item, index, onEdit, onDelete }: { 
+const MemoizedPortfolioCard = memo(({ item, index, onEdit, onDelete, onPlay }: { 
   item: PortfolioItem, 
   index: number, 
   onEdit: (item: PortfolioItem) => void, 
   onDelete: (item: PortfolioItem) => void 
+  onPlay: (item: PortfolioItem) => void 
 }) => {
   const formattedVideoUrl = useMemo(() => formatVideoUrl(item.videoUrl), [item.videoUrl]);
   const platform = useMemo(() => getVideoPlatform(item.videoUrl), [item.videoUrl]);
   const posterUrl = useMemo(() => getPosterUrl(item.videoUrl), [item.videoUrl]);
-  // Instagram's embed draws its own header strip; crop it away by shifting the frame up
-  const isInstagramEmbed = platform === "Instagram";
   const fallbackColor = useMemo(() => getFallbackThumbnail(), []);
   const [videoReady, setVideoReady] = useState(false);
+  // Facebook and Instagram embeds paint their own background, so they only mount
+  // after a tap; YouTube plays in place straight away.
+  const needsTap = platform === "Facebook" || platform === "Instagram";
 
   // Category = what was made; client = the account she writes for. Both are
   // read off the item itself: the platform comes from the video URL.
@@ -50,7 +103,8 @@ const MemoizedPortfolioCard = memo(({ item, index, onEdit, onDelete }: {
     >
       {/* Thumbnail: the live player, so the work still plays on the card */}
       <div className="relative aspect-video bg-primary overflow-hidden">
-        <div className={`pointer-events-none absolute inset-0 flex items-center justify-center transition-opacity duration-500 ${videoReady ? "opacity-0" : "opacity-100"} ${fallbackColor}`}>
+        {/* Poster keeps its original look and crop; it only steps aside for the player */}
+        <div className={`pointer-events-none absolute inset-0 flex items-center justify-center transition-opacity duration-500 ${!needsTap && videoReady ? "opacity-0" : "opacity-100"} ${fallbackColor}`}>
           {posterUrl && (
             <img
               src={posterUrl}
@@ -67,22 +121,31 @@ const MemoizedPortfolioCard = memo(({ item, index, onEdit, onDelete }: {
           </div>
         </div>
 
-        <iframe
-          src={formattedVideoUrl}
-          title={item.title}
-          className={`z-10 w-full transition-transform duration-500 group-hover:scale-105 ${
-            isInstagramEmbed
-              ? 'absolute inset-x-0 -top-14 h-[calc(100%+3.5rem)]'
-              : 'relative h-full'
-          }`}
-          frameBorder="0"
-          allowFullScreen
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerPolicy="strict-origin-when-cross-origin"
-          sandbox="allow-scripts allow-same-origin allow-presentation allow-forms"
-          loading="lazy"
-          onLoad={() => setVideoReady(true)}
-        />
+        {!needsTap && (
+          <iframe
+            src={formattedVideoUrl}
+            title={item.title}
+            className="relative z-10 h-full w-full transition-transform duration-500 group-hover:scale-105"
+            frameBorder="0"
+            allowFullScreen
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            sandbox="allow-scripts allow-same-origin allow-presentation allow-forms"
+            loading="lazy"
+            onLoad={() => setVideoReady(true)}
+          />
+        )}
+
+        {/* Facebook and Instagram players cannot fill a card frame without white
+            gutters, so the poster stays and the player opens over the page */}
+        {needsTap && (
+          <button
+            type="button"
+            onClick={() => onPlay(item)}
+            aria-label={`شغّل الفيديو: ${item.title}`}
+            className="absolute inset-0 z-20"
+          />
+        )}
       </div>
 
       {/* Info: category, client, tags. No numbers anywhere. */}
@@ -136,6 +199,8 @@ const Portfolio = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [visibleItems, setVisibleItems] = useState(4);
   const [isAddArticleOpen, setIsAddArticleOpen] = useState(false);
+  // Facebook and Instagram open here: their plugins cannot fill a card frame
+  const [lightbox, setLightbox] = useState<PortfolioItem | null>(null);
   const [isEditing, setIsEditing] = useState(false);
   const [editingItem, setEditingItem] = useState(null);
   
@@ -311,6 +376,44 @@ const Portfolio = () => {
           )}
         </div>
 
+        {/* Player for the platforms whose embed cannot fill a card frame */}
+        {lightbox && (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-3 animate-fade-in"
+            onClick={() => setLightbox(null)}
+          >
+            <button
+              type="button"
+              onClick={() => setLightbox(null)}
+              aria-label="اقفل الفيديو"
+              className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-sm transition-colors hover:bg-white/20"
+            >
+              <X className="h-5 w-5" />
+            </button>
+            <div onClick={(e) => e.stopPropagation()} className="w-full flex justify-center">
+              <PlayerFrame
+                title={lightbox.title}
+                buildSrc={(w, h) => {
+                  const base = formatVideoUrl(lightbox.videoUrl);
+                  if (getVideoPlatform(lightbox.videoUrl) === "Facebook") {
+                    try {
+                      const u = new URL(base);
+                      u.searchParams.set("width", String(w));
+                      u.searchParams.set("height", String(h));
+                      u.searchParams.set("autoplay", "true");
+                      return u.toString();
+                    } catch {
+                      return base;
+                    }
+                  }
+                  return `${base}${base.includes("?") ? "&" : "?"}autoplay=1`;
+                }}
+                className="aspect-[9/16] max-h-[85vh] max-w-[min(100%,420px)]"
+              />
+            </div>
+          </div>
+        )}
+
         {/* Portfolio Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {visiblePortfolioItems.length > 0 ? (
@@ -321,6 +424,7 @@ const Portfolio = () => {
                 index={index}
                 onEdit={handleEditArticle}
                 onDelete={handleDeleteArticle}
+                onPlay={setLightbox}
               />
             ))
           ) : (
