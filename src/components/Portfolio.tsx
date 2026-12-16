@@ -66,6 +66,69 @@ const PlayerFrame = ({
   );
 };
 
+// Facebook's plugin honours the width/height it is asked for, and it only
+// renders a real player (rather than a link card) when autoplay is requested.
+const facebookEmbedSrc = (base: string, w: number, h: number) => {
+  try {
+    const u = new URL(base);
+    u.searchParams.set("width", String(w));
+    u.searchParams.set("height", String(h));
+    u.searchParams.set("autoplay", "true");
+    return u.toString();
+  } catch {
+    return base;
+  }
+};
+
+// Instagram's embed is a fixed card: header, media, action bar. The portfolio
+// card shows only the media area, so the embed is rendered at its own size,
+// scaled to the card width, with the header cropped off the top. One tap on the
+// poster starts playback in place.
+const INSTAGRAM_EMBED_WIDTH = 356;
+const INSTAGRAM_EMBED_HEIGHT = 583;
+const INSTAGRAM_HEADER = 140;
+
+const InstagramCardFrame = ({ src, title }: { src: string; title: string }) => {
+  const boxRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(0);
+
+  useEffect(() => {
+    const el = boxRef.current;
+    if (!el) return;
+    const update = () => setScale(el.clientWidth / INSTAGRAM_EMBED_WIDTH);
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  return (
+    <div ref={boxRef} className="absolute inset-0 overflow-hidden">
+      {scale > 0 && (
+        <iframe
+          src={src}
+          title={title}
+          style={{
+            position: "absolute",
+            top: -INSTAGRAM_HEADER * scale,
+            left: 0,
+            width: INSTAGRAM_EMBED_WIDTH,
+            height: INSTAGRAM_EMBED_HEIGHT,
+            transform: `scale(${scale})`,
+            transformOrigin: "top left",
+            border: 0,
+          }}
+          allowFullScreen
+          allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+          referrerPolicy="strict-origin-when-cross-origin"
+          sandbox="allow-scripts allow-same-origin allow-presentation allow-forms allow-popups"
+          loading="lazy"
+        />
+      )}
+    </div>
+  );
+};
+
 // Memoized Portfolio Card Component
 const MemoizedPortfolioCard = memo(({ item, index, onEdit, onDelete, onPlay }: { 
   item: PortfolioItem, 
@@ -79,9 +142,9 @@ const MemoizedPortfolioCard = memo(({ item, index, onEdit, onDelete, onPlay }: {
   const posterUrl = useMemo(() => getPosterUrl(item.videoUrl), [item.videoUrl]);
   const fallbackColor = useMemo(() => getFallbackThumbnail(), []);
   const [videoReady, setVideoReady] = useState(false);
-  // Facebook and Instagram embeds paint their own background, so they only mount
-  // after a tap; YouTube plays in place straight away.
-  const needsTap = platform === "Facebook" || platform === "Instagram";
+  // Facebook and Instagram render their own player inside the card, so a single
+  // tap on the card starts the video in place, the way YouTube already does.
+  const isPlatformEmbed = platform === "Facebook" || platform === "Instagram";
 
   // Category = what was made; client = the account she writes for. Both are
   // read off the item itself: the platform comes from the video URL.
@@ -103,48 +166,51 @@ const MemoizedPortfolioCard = memo(({ item, index, onEdit, onDelete, onPlay }: {
     >
       {/* Thumbnail: the live player, so the work still plays on the card */}
       <div className="relative aspect-video bg-primary overflow-hidden">
-        {/* Poster keeps its original look and crop; it only steps aside for the player */}
-        <div className={`pointer-events-none absolute inset-0 flex items-center justify-center transition-opacity duration-500 ${!needsTap && videoReady ? "opacity-0" : "opacity-100"} ${fallbackColor}`}>
-          {posterUrl && (
-            <img
-              src={posterUrl}
-              alt=""
-              aria-hidden="true"
-              className="absolute inset-0 h-full w-full object-cover"
-            />
-          )}
-          <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/30 to-transparent" />
-          <div className="relative z-10 flex flex-col items-center gap-3 px-6 text-center">
-            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-accent text-accent-foreground shadow-accent">
-              <Play className="h-6 w-6" />
-            </span>
-          </div>
-        </div>
-
-        {!needsTap && (
-          <iframe
-            src={formattedVideoUrl}
+        {platform === "Facebook" && (
+          <PlayerFrame
             title={item.title}
-            className="relative z-10 h-full w-full transition-transform duration-500 group-hover:scale-105"
-            frameBorder="0"
-            allowFullScreen
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerPolicy="strict-origin-when-cross-origin"
-            sandbox="allow-scripts allow-same-origin allow-presentation allow-forms"
-            loading="lazy"
-            onLoad={() => setVideoReady(true)}
+            className="h-full rounded-none"
+            buildSrc={(w, h) => facebookEmbedSrc(formattedVideoUrl, w, h)}
           />
         )}
 
-        {/* Facebook and Instagram players cannot fill a card frame without white
-            gutters, so the poster stays and the player opens over the page */}
-        {needsTap && (
-          <button
-            type="button"
-            onClick={() => onPlay(item)}
-            aria-label={`شغّل الفيديو: ${item.title}`}
-            className="absolute inset-0 z-20"
-          />
+        {platform === "Instagram" && (
+          <InstagramCardFrame src={formattedVideoUrl} title={item.title} />
+        )}
+
+        {!isPlatformEmbed && (
+          <>
+            {/* Poster keeps its original look and crop; it only steps aside for the player */}
+            <div className={`pointer-events-none absolute inset-0 flex items-center justify-center transition-opacity duration-500 ${videoReady ? "opacity-0" : "opacity-100"} ${fallbackColor}`}>
+              {posterUrl && (
+                <img
+                  src={posterUrl}
+                  alt=""
+                  aria-hidden="true"
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+              )}
+              <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/30 to-transparent" />
+              <div className="relative z-10 flex flex-col items-center gap-3 px-6 text-center">
+                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-accent text-accent-foreground shadow-accent">
+                  <Play className="h-6 w-6" />
+                </span>
+              </div>
+            </div>
+
+            <iframe
+              src={formattedVideoUrl}
+              title={item.title}
+              className="relative z-10 h-full w-full transition-transform duration-500 group-hover:scale-105"
+              frameBorder="0"
+              allowFullScreen
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              sandbox="allow-scripts allow-same-origin allow-presentation allow-forms"
+              loading="lazy"
+              onLoad={() => setVideoReady(true)}
+            />
+          </>
         )}
       </div>
 
