@@ -382,15 +382,15 @@ const Portfolio = () => {
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-3 animate-fade-in"
             onClick={() => setLightbox(null)}
           >
-            <button
-              type="button"
-              onClick={() => setLightbox(null)}
-              aria-label="اقفل الفيديو"
-              className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-sm transition-colors hover:bg-white/20"
-            >
-              <X className="h-5 w-5" />
-            </button>
-            <div onClick={(e) => e.stopPropagation()} className="w-full flex justify-center">
+            <div onClick={(e) => e.stopPropagation()} className="relative w-full flex justify-center">
+              <button
+                type="button"
+                onClick={() => setLightbox(null)}
+                aria-label="اقفل الفيديو"
+                className="absolute -top-12 right-0 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-sm transition-colors hover:bg-white/20"
+              >
+                <X className="h-5 w-5" />
+              </button>
               <PlayerFrame
                 title={lightbox.title}
                 buildSrc={(w, h) => {
@@ -408,7 +408,11 @@ const Portfolio = () => {
                   }
                   return `${base}${base.includes("?") ? "&" : "?"}autoplay=1`;
                 }}
-                className="aspect-[9/16] max-h-[85vh] max-w-[min(100%,420px)]"
+                className={
+                  getVideoPlatform(lightbox.videoUrl) === "Facebook"
+                    ? "aspect-video max-h-[85vh] max-w-[min(100%,420px)]"
+                    : "aspect-[366/600] max-h-[85vh] max-w-[min(100%,366px)]"
+                }
               />
             </div>
           </div>
