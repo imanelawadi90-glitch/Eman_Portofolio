@@ -88,6 +88,54 @@ const INSTAGRAM_EMBED_WIDTH = 356;
 const INSTAGRAM_EMBED_HEIGHT = 583;
 const INSTAGRAM_HEADER = 140;
 
+// Instagram's embed is ~1.5 MB of Instagram's own files and takes 2.3-5 s from a
+// cold cache. The cards are only created by "Load More", so without this the
+// download starts the moment she arrives at one. These 1x1 hidden frames fetch
+// the embeds of the Instagram cards that are still below the list, in list
+// order, one every couple of seconds, so the reel is in the browser cache
+// before she scrolls to it.
+const InstagramEmbedWarmer = ({ urls }: { urls: string[] }) => {
+  const [armed, setArmed] = useState(false);
+  const [count, setCount] = useState(0);
+  const limit = Math.min(urls.length, 20);
+
+  useEffect(() => {
+    let timer = 0;
+    const go = () => setArmed(true);
+    if (document.readyState === "complete") {
+      timer = window.setTimeout(go, 300);
+      return () => window.clearTimeout(timer);
+    }
+    const onLoad = () => { timer = window.setTimeout(go, 300); };
+    window.addEventListener("load", onLoad, { once: true });
+    return () => { window.removeEventListener("load", onLoad); window.clearTimeout(timer); };
+  }, []);
+
+  useEffect(() => {
+    if (!armed || count >= limit) return;
+    const timer = window.setTimeout(() => setCount((c) => c + 1), count === 0 ? 200 : 2000);
+    return () => window.clearTimeout(timer);
+  }, [armed, count, limit]);
+
+  if (!armed || count === 0) return null;
+  return (
+    <>
+      {urls.slice(0, count).map((u) => (
+        <iframe
+          key={u}
+          src={u}
+          title=""
+          aria-hidden="true"
+          tabIndex={-1}
+          loading="eager"
+          sandbox="allow-scripts allow-same-origin"
+          style={{ position: "fixed", left: -9999, top: 0, width: 1, height: 1, opacity: 0, pointerEvents: "none", border: 0 }}
+        />
+      ))}
+    </>
+  );
+};
+
 const InstagramCardFrame = ({ src, title, eager }: { src: string; title: string; eager?: boolean }) => {
   const boxRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0);
@@ -319,6 +367,21 @@ const Portfolio = () => {
     return filteredItems.slice(0, visibleItems);
   }, [filteredItems, visibleItems]);
 
+  // Instagram cards that are still below the list: their reels are fetched
+  // quietly in the background, in order, before she scrolls to them.
+  const pendingInstagramUrls = useMemo(() => {
+    const visible = new Set(
+      visiblePortfolioItems
+        .filter((it) => getVideoPlatform(it.videoUrl) === "Instagram")
+        .map((it) => formatVideoUrl(it.videoUrl))
+    );
+    return filteredItems
+      .filter((it) => getVideoPlatform(it.videoUrl) === "Instagram")
+      .map((it) => formatVideoUrl(it.videoUrl))
+      .filter((u) => !visible.has(u))
+      .slice(0, 20);
+  }, [filteredItems, visiblePortfolioItems]);
+
   // The first Instagram card on screen warms its embed as soon as the page is
   // loaded, so the reel is ready by the time she scrolls down to it.
   const firstInstagramIndex = useMemo(
@@ -505,6 +568,8 @@ const Portfolio = () => {
             </div>
           </div>
         )}
+
+        <InstagramEmbedWarmer urls={pendingInstagramUrls} />
 
         {/* Portfolio Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
