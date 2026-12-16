@@ -88,9 +88,62 @@ const INSTAGRAM_EMBED_WIDTH = 356;
 const INSTAGRAM_EMBED_HEIGHT = 583;
 const INSTAGRAM_HEADER = 140;
 
-const InstagramCardFrame = ({ src, title }: { src: string; title: string }) => {
+// Instagram's embed is about 1.5 MB of Instagram's own files. The cards that use
+// it only exist after "Load More", so without this the download starts the
+// moment she reaches them. A 1x1 hidden frame fetches the first reel's embed
+// once the page itself is loaded, so Instagram's files are already in the
+// browser cache when a real card appears.
+const InstagramEmbedWarmer = ({ src }: { src: string }) => {
+  const [warm, setWarm] = useState(false);
+
+  useEffect(() => {
+    const go = () => setWarm(true);
+    let timer = 0;
+    if (document.readyState === "complete") {
+      timer = window.setTimeout(go, 1200);
+    } else {
+      const onLoad = () => { timer = window.setTimeout(go, 1200); };
+      window.addEventListener("load", onLoad, { once: true });
+      return () => { window.removeEventListener("load", onLoad); window.clearTimeout(timer); };
+    }
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  if (!warm) return null;
+  return (
+    <iframe
+      src={src}
+      title=""
+      aria-hidden="true"
+      tabIndex={-1}
+      loading="eager"
+      sandbox="allow-scripts allow-same-origin"
+      style={{ position: "fixed", left: -9999, top: 0, width: 1, height: 1, opacity: 0, pointerEvents: "none", border: 0 }}
+    />
+  );
+};
+
+const InstagramCardFrame = ({ src, title, eager }: { src: string; title: string; eager?: boolean }) => {
   const boxRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0);
+  // Instagram's embed takes a moment to paint; until it does, the card shows a
+  // quiet spinner so the frame never looks dead.
+  const [ready, setReady] = useState(false);
+  // The first Instagram card starts its embed right after the page itself has
+  // loaded, so the embed is already there when she reaches it. The rest wait
+  // until they come near the screen.
+  const [armed, setArmed] = useState(!eager);
+
+  useEffect(() => {
+    if (!eager) return;
+    const start = () => setArmed(true);
+    if (document.readyState === "complete") {
+      const t = window.setTimeout(start, 200);
+      return () => window.clearTimeout(t);
+    }
+    window.addEventListener("load", start, { once: true });
+    return () => window.removeEventListener("load", start);
+  }, [eager]);
 
   useEffect(() => {
     const el = boxRef.current;
@@ -103,11 +156,12 @@ const InstagramCardFrame = ({ src, title }: { src: string; title: string }) => {
   }, []);
 
   return (
-    <div ref={boxRef} className="absolute inset-0 overflow-hidden">
-      {scale > 0 && (
+    <div ref={boxRef} className="absolute inset-0 overflow-hidden bg-black">
+      {scale > 0 && armed && (
         <iframe
           src={src}
           title={title}
+          onLoad={() => window.setTimeout(() => setReady(true), 400)}
           style={{
             position: "absolute",
             top: -INSTAGRAM_HEADER * scale,
@@ -122,20 +176,27 @@ const InstagramCardFrame = ({ src, title }: { src: string; title: string }) => {
           allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
           referrerPolicy="strict-origin-when-cross-origin"
           sandbox="allow-scripts allow-same-origin allow-presentation allow-forms allow-popups"
-          loading="lazy"
+          loading={eager ? "eager" : "lazy"}
         />
       )}
+      <div
+        className={`pointer-events-none absolute inset-0 flex items-center justify-center bg-black transition-opacity duration-300 ${ready ? "opacity-0" : "opacity-100"}`}
+        aria-hidden="true"
+      >
+        <Loader2 className="h-7 w-7 animate-spin text-accent" />
+      </div>
     </div>
   );
 };
 
 // Memoized Portfolio Card Component
-const MemoizedPortfolioCard = memo(({ item, index, onEdit, onDelete, onPlay }: { 
+const MemoizedPortfolioCard = memo(({ item, index, onEdit, onDelete, onPlay, eager }: { 
   item: PortfolioItem, 
   index: number, 
   onEdit: (item: PortfolioItem) => void, 
   onDelete: (item: PortfolioItem) => void 
   onPlay: (item: PortfolioItem) => void 
+  eager?: boolean 
 }) => {
   const formattedVideoUrl = useMemo(() => formatVideoUrl(item.videoUrl), [item.videoUrl]);
   const platform = useMemo(() => getVideoPlatform(item.videoUrl), [item.videoUrl]);
@@ -166,7 +227,7 @@ const MemoizedPortfolioCard = memo(({ item, index, onEdit, onDelete, onPlay }: {
         )}
 
         {platform === "Instagram" && (
-          <InstagramCardFrame src={formattedVideoUrl} title={item.title} />
+          <InstagramCardFrame src={formattedVideoUrl} title={item.title} eager={eager} />
         )}
 
         {!isPlatformEmbed && (
@@ -292,6 +353,20 @@ const Portfolio = () => {
   const visiblePortfolioItems = useMemo(() => {
     return filteredItems.slice(0, visibleItems);
   }, [filteredItems, visibleItems]);
+
+  // The first Instagram card on screen warms its embed as soon as the page is
+  // loaded, so the reel is ready by the time she scrolls down to it.
+  const firstInstagramIndex = useMemo(
+    () => visiblePortfolioItems.findIndex((item) => getVideoPlatform(item.videoUrl) === "Instagram"),
+    [visiblePortfolioItems]
+  );
+
+  // The first Instagram reel in the whole list: its embed is fetched quietly in
+  // the background so Instagram's files are cached before any card needs them.
+  const firstInstagramUrl = useMemo(() => {
+    const item = portfolioItems.find((it) => getVideoPlatform(it.videoUrl) === "Instagram");
+    return item ? formatVideoUrl(item.videoUrl) : null;
+  }, [portfolioItems]);
 
   const hasMoreItems = visibleItems < filteredItems.length;
   
@@ -472,6 +547,8 @@ const Portfolio = () => {
           </div>
         )}
 
+        {firstInstagramUrl && <InstagramEmbedWarmer src={firstInstagramUrl} />}
+
         {/* Portfolio Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {visiblePortfolioItems.length > 0 ? (
@@ -480,6 +557,7 @@ const Portfolio = () => {
                 key={item.id}
                 item={item}
                 index={index}
+                eager={index === firstInstagramIndex}
                 onEdit={handleEditArticle}
                 onDelete={handleDeleteArticle}
                 onPlay={setLightbox}
